@@ -811,7 +811,61 @@
         return `<span role="button" tabindex="0" onclick="event.stopPropagation(); openWordPopup('${safeArg}', '${hintMode}')" class="dict-word" title="Tik voor vertaling & uitleg">${part}</span>`;
       }).join('');
     }
-      return res;
+
+    /**
+     * 3. HOOFDSTUKKEN, ZINNEN & HULPFUNCTIES VOOR DE 2 x 100 LEVELS
+     */
+    const INDONESIAN_SENTENCES = [
+      { tokens: ['Apa', 'kabar?'], nl: 'Hoe gaat het?', literal: 'Wat nieuws?' },
+      { tokens: ['Kabar', 'baik'], nl: 'Het gaat goed', literal: 'Nieuws goed' },
+      { tokens: ['Terima', 'kasih'], nl: 'Dankjewel', literal: 'Ontvang liefde' },
+      { tokens: ['Selamat', 'pagi'], nl: 'Goedemorgen', literal: 'Gegroet ochtend' },
+      { tokens: ['Selamat', 'siang'], nl: 'Goedemiddag', literal: 'Gegroet middag' },
+      { tokens: ['Selamat', 'malam'], nl: 'Goedenavond', literal: 'Gegroet avond' },
+      { tokens: ['Saya', 'mau', 'makan'], nl: 'Ik wil eten', literal: 'Ik willen eten' },
+      { tokens: ['Saya', 'minum', 'air'], nl: 'Ik drink water', literal: 'Ik drinken water' },
+      { tokens: ['Minum', 'kopi', 'dan', 'teh'], nl: 'Koffie en thee drinken', literal: 'Drinken koffie en thee' },
+      { tokens: ['Ini', 'rumah', 'besar'], nl: 'Dit is een groot huis', literal: 'Dit huis groot' },
+      { tokens: ['Saya', 'pergi', 'ke', 'pasar'], nl: 'Ik ga naar de markt', literal: 'Ik gaan naar markt' },
+      { tokens: ['Kita', 'pergi', 'ke', 'pantai'], nl: 'Wij gaan naar het strand', literal: 'Wij gaan naar strand' },
+      { tokens: ['Ibu', 'dan', 'Bapak'], nl: 'Moeder en Vader', literal: 'Moeder en Vader' },
+      { tokens: ['Hari', 'ini', 'bagus'], nl: 'Vandaag is het mooi', literal: 'Dag deze mooi' },
+      { tokens: ['Saya', 'belajar', 'hari', 'ini'], nl: 'Ik studeer vandaag', literal: 'Ik leren dag deze' }
+    ];
+
+    const LONTARA_CHAPTERS = [
+      { id: 1, badge: 'Hoofdstuk 1 • L1–10', title: 'De 23 Ina Sure’ Basisletters', description: 'Leer alle 23 medeklinkers van het Lontara-schrift herkennen.', icon: 'ᨀ', bgClass: 'bg-brand-green', borderClass: 'border-brand-greenDark' },
+      { id: 2, badge: 'Hoofdstuk 2 • L11–20', title: 'Anak Sure’ Klinkertekens', description: 'Verander de standaard -a naar -i, -u, -e, -o en -ə.', icon: 'ᨀᨗ', bgClass: 'bg-brand-blue', borderClass: 'border-brand-blueDark' },
+      { id: 3, badge: 'Hoofdstuk 3 • L21–30', title: 'Huis, Lichaam & Elementen', description: 'Bouw je eerste Buginese basiswoorden door tekens te slepen.', icon: 'ᨅᨚᨒ', bgClass: 'bg-brand-purple', borderClass: 'border-brand-purpleDark' },
+      { id: 4, badge: 'Hoofdstuk 4 • L31–40', title: 'Familie & Dieren', description: 'Leer woorden voor familieleden en dieren in Lontara.', icon: 'ᨕᨗᨊ', bgClass: 'bg-amber-500', borderClass: 'border-amber-600' },
+      { id: 5, badge: 'Hoofdstuk 5 • L41–50', title: 'Eten, Drinken & Smaak', description: 'Ontcijfer en bouw woorden rond eten en drinken.', icon: 'ᨊᨋᨙ', bgClass: 'bg-rose-500', borderClass: 'border-rose-600' },
+      { id: 6, badge: 'Hoofdstuk 6 • L51–60', title: 'Buginese Getallen', description: 'Tel van seddi (1) tot seppulo (10) in het Lontara-schrift.', icon: 'ᨔᨛᨉᨗ', bgClass: 'bg-teal-500', borderClass: 'border-teal-600' },
+      { id: 7, badge: 'Hoofdstuk 7 • L61–70', title: 'Begroetingen & Beleefdheid', description: 'Lees en schrijf tabe’, salama’ en tarima kasi.', icon: 'ᨈᨅᨙ', bgClass: 'bg-indigo-500', borderClass: 'border-indigo-600' },
+      { id: 8, badge: 'Hoofdstuk 8 • L71–80', title: 'Eigenschappen & Tijd', description: 'Groot, klein, goed, dag en nacht in Lontara.', icon: 'ᨒᨚᨄᨚ', bgClass: 'bg-orange-500', borderClass: 'border-orange-600' },
+      { id: 9, badge: 'Hoofdstuk 9 • L81–90', title: 'Korte Buginese Zinnen', description: 'Combineer meerdere Lontara-woorden tot echte zinnen.', icon: 'ᨆᨁ', bgClass: 'bg-cyan-600', borderClass: 'border-cyan-700' },
+      { id: 10, badge: 'Hoofdstuk 10 • L91–100', title: 'Lontara Meesterproef', description: 'De ultieme eindreeks om het schrift volledig te beheersen.', icon: '🏆', bgClass: 'bg-emerald-600', borderClass: 'border-emerald-700' }
+    ];
+
+    const INDONESIAN_CHAPTERS = [
+      { id: 1, badge: 'Hoofdstuk 1 • L1–10', title: 'Eerste Groeten & Beleefdheid', description: 'Zeg hallo, dankjewel en vraag hoe het gaat in Bahasa Indonesia.', icon: '👋', bgClass: 'bg-brand-blue', borderClass: 'border-brand-blueDark' },
+      { id: 2, badge: 'Hoofdstuk 2 • L11–20', title: 'Ik, Jij, Wij & Basiswoorden', description: 'Leer de belangrijkste voornaamwoorden en aanwijzende woorden.', icon: '🗣️', bgClass: 'bg-brand-green', borderClass: 'border-brand-greenDark' },
+      { id: 3, badge: 'Hoofdstuk 3 • L21–30', title: 'Tellen in het Indonesisch', description: 'Van satu (1) tot sepuluh (10) vlot herkennen en gebruiken.', icon: '🔢', bgClass: 'bg-brand-purple', borderClass: 'border-brand-purpleDark' },
+      { id: 4, badge: 'Hoofdstuk 4 • L31–40', title: 'Eten & Drinken (Makan & Minum)', description: 'Bestel nasi, kopi, teh en air met vertrouwen.', icon: '🍜', bgClass: 'bg-amber-500', borderClass: 'border-amber-600' },
+      { id: 5, badge: 'Hoofdstuk 5 • L41–50', title: 'Familie & Mensen', description: 'Spreek over Ibu, Bapak, anak en teman.', icon: '👨‍👩‍👧', bgClass: 'bg-rose-500', borderClass: 'border-rose-600' },
+      { id: 6, badge: 'Hoofdstuk 6 • L51–60', title: 'Onderweg: Markt & Strand', description: 'Vind de weg naar pasar, pantai en rumah.', icon: '🏝️', bgClass: 'bg-teal-500', borderClass: 'border-teal-600' },
+      { id: 7, badge: 'Hoofdstuk 7 • L61–70', title: 'Tijd & Dagdelen', description: 'Praat over vandaag (hari ini), morgen (besok) en nu (sekarang).', icon: '⏰', bgClass: 'bg-indigo-500', borderClass: 'border-indigo-600' },
+      { id: 8, badge: 'Hoofdstuk 8 • L71–80', title: 'Eigenschappen & Prijzen', description: 'Beschrijf dingen als besar, kecil, bagus, murah of mahal.', icon: '🛍️', bgClass: 'bg-orange-500', borderClass: 'border-orange-600' },
+      { id: 9, badge: 'Hoofdstuk 9 • L81–90', title: 'Actieve Werkwoorden', description: 'Bouw zinnen met mau (willen), pergi (gaan) en belajar (leren).', icon: '🚀', bgClass: 'bg-cyan-600', borderClass: 'border-cyan-700' },
+      { id: 10, badge: 'Hoofdstuk 10 • L91–100', title: 'Indonesisch Eindniveau', description: 'Combineer alle opgedane kennis in de laatste 10 levels.', icon: '🏆', bgClass: 'bg-emerald-600', borderClass: 'border-emerald-700' }
+    ];
+
+    function pickDistractors(pool, correctVal, count) {
+      const filtered = [...new Set(pool)].filter(item => item !== correctVal);
+      const res = [];
+      for (let i = 0; i < filtered.length && res.length < count; i++) {
+        res.push(filtered[(i * 5 + 3) % filtered.length]);
+      }
+      return [...new Set(res)].slice(0, count);
     }
 
     function deterministicShuffle(arr, seed) {
