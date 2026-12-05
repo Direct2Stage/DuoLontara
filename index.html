@@ -186,31 +186,22 @@
 
   <!-- ==================== WELKOMST / TAALKEUZE & HERVAT SCHERM ==================== -->
   <div id="start-screen" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white w-full max-w-xl rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-slate-200 animate-pop my-auto">
+    <div class="bg-white w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-slate-200 animate-pop my-auto">
       <div class="text-center mb-6">
-        <div class="inline-flex items-center gap-2 bg-brand-green/15 text-brand-greenDark font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-          🌏 Nusantara Taalplatform • 200 Levels
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-black text-slate-800">Kies je taal & avontuur</h1>
-        <p class="text-slate-500 text-sm mt-1">
-          Ga direct verder waar je gebleven bent, wissel van taal of begin opnieuw.
-        </p>
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-800">Kies je taal</h1>
       </div>
 
       <!-- Taalkaarten: Lontara & Indonesisch -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
         <!-- Kaart 1: Lontara -->
         <div class="border-2 border-slate-200 hover:border-brand-green rounded-3xl p-4 bg-slate-50/70 flex flex-col justify-between transition">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="w-12 h-12 rounded-2xl bg-brand-green text-white font-lontara text-2xl font-bold flex items-center justify-center shadow-xs">ᨒᨚ</span>
-              <span class="text-xs font-extrabold bg-brand-greenLight text-brand-greenDark px-2.5 py-1 rounded-xl">100 Levels</span>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-11 h-11 rounded-2xl bg-brand-green text-white font-lontara text-2xl font-bold flex items-center justify-center shadow-xs">ᨒᨚ</span>
+              <h2 class="text-lg font-extrabold text-slate-800">Lontara</h2>
             </div>
-            <h2 class="text-lg font-extrabold text-slate-800">Lontara (Buginees)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Alle 23 Ina Sure’, Anak Sure’ klinkers & Buginese woordbouw.</p>
 
-            <div class="mt-3 bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-between text-xs">
-              <span class="font-bold text-slate-500">Voortgang:</span>
+            <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-center text-xs">
               <span id="start-lontara-status" class="font-extrabold text-brand-blueDark">Level 1 • 0 XP</span>
             </div>
           </div>
@@ -220,7 +211,7 @@
               Start Lontara
             </button>
             <button onclick="requestCourseReset('lontara')" id="btn-reset-lontara" class="hidden w-full py-1.5 px-3 rounded-xl bg-white hover:bg-rose-50 text-slate-500 hover:text-brand-red font-bold text-[11px] border border-slate-200">
-              Opnieuw beginnen (Level 1)
+              Opnieuw beginnen
             </button>
           </div>
         </div>
@@ -228,15 +219,12 @@
         <!-- Kaart 2: Indonesisch -->
         <div class="border-2 border-slate-200 hover:border-brand-blue rounded-3xl p-4 bg-slate-50/70 flex flex-col justify-between transition">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="w-12 h-12 rounded-2xl bg-brand-blue text-white text-2xl font-black flex items-center justify-center shadow-xs">🇮🇩</span>
-              <span class="text-xs font-extrabold bg-brand-blueLight text-brand-blueDark px-2.5 py-1 rounded-xl">100 Levels</span>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-11 h-11 rounded-2xl bg-brand-blue text-white text-2xl font-black flex items-center justify-center shadow-xs">🇮🇩</span>
+              <h2 class="text-lg font-extrabold text-slate-800">Indonesisch</h2>
             </div>
-            <h2 class="text-lg font-extrabold text-slate-800">Indonesisch</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Bahasa Indonesia: groeten, getallen, eten, reizen & zinnen.</p>
 
-            <div class="mt-3 bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-between text-xs">
-              <span class="font-bold text-slate-500">Voortgang:</span>
+            <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-center text-xs">
               <span id="start-indo-status" class="font-extrabold text-brand-blueDark">Level 1 • 0 XP</span>
             </div>
           </div>
@@ -246,14 +234,21 @@
               Start Indonesisch
             </button>
             <button onclick="requestCourseReset('indonesian')" id="btn-reset-indo" class="hidden w-full py-1.5 px-3 rounded-xl bg-white hover:bg-rose-50 text-slate-500 hover:text-brand-red font-bold text-[11px] border border-slate-200">
-              Opnieuw beginnen (Level 1)
+              Opnieuw beginnen
             </button>
           </div>
         </div>
       </div>
 
+      <!-- Snelkoppeling naar Google Translate stijl Vertaler -->
+      <div>
+        <button onclick="openTranslatorFromStart()" class="duo-btn w-full py-3 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider border-b-4 border-slate-950 flex items-center justify-center gap-2">
+          <span>🌐</span> Vertaler
+        </button>
+      </div>
+
       <!-- Bevestigingsbalk voor reset van één taal -->
-      <div id="start-confirm-reset" class="hidden bg-brand-redLight/80 border-2 border-brand-red/40 rounded-2xl p-4 text-center space-y-2.5">
+      <div id="start-confirm-reset" class="hidden mt-4 bg-brand-redLight/80 border-2 border-brand-red/40 rounded-2xl p-4 text-center space-y-2.5">
         <p id="start-confirm-text" class="text-xs sm:text-sm font-bold text-brand-redDark">
           Weet je zeker dat je opnieuw wilt beginnen?
         </p>
@@ -262,7 +257,7 @@
             Annuleren
           </button>
           <button onclick="confirmCourseReset()" class="duo-btn px-4 py-2 rounded-xl bg-brand-red text-white font-extrabold text-xs border-b-4 border-brand-redDark">
-            Ja, wis voortgang & start bij Level 1
+            Ja, wis voortgang
           </button>
         </div>
       </div>
@@ -313,16 +308,16 @@
           <button onclick="openStartScreen()" class="p-2 rounded-xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold" title="Taalkeuze & Voortgang">
             🏠
           </button>
-        </div>
-      </div>
-
-      <!-- Tabbladen: Leerpad vs Spiekbriefje -->
-      <div class="grid grid-cols-2 gap-2 mt-3 pt-2 border-t border-slate-100">
-        <button onclick="switchTab('path')" id="tab-path" class="py-2 px-3 rounded-xl font-extrabold text-sm transition bg-brand-blueLight text-brand-blueDark border-2 border-brand-blue/30">
-          🗺️ Leerpad (100 Levels)
+      <!-- Tabbladen: Leerpad vs Spiekbriefje vs Vertaler -->
+      <div class="grid grid-cols-3 gap-1.5 sm:gap-2 mt-3 pt-2 border-t border-slate-100">
+        <button onclick="switchTab('path')" id="tab-path" class="py-2 px-2 sm:px-3 rounded-xl font-extrabold text-xs sm:text-sm transition bg-brand-blueLight text-brand-blueDark border-2 border-brand-blue/30">
+          🗺️ Leerpad
         </button>
-        <button onclick="switchTab('chart')" id="tab-chart" class="py-2 px-3 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200/70">
-          📜 Spiekbriefje & Overzicht
+        <button onclick="switchTab('chart')" id="tab-chart" class="py-2 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200/70">
+          📜 Spiekbriefje
+        </button>
+        <button onclick="switchTab('translate')" id="tab-translate" class="py-2 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200/70">
+          🌐 Vertaler
         </button>
       </div>
     </header>
@@ -418,6 +413,122 @@
             Handige basisregels en kernwoorden uit de 100 levels Indonesisch. Indonesisch heeft geen werkwoordvervoegingen voor tijd en gebruikt hetzelfde alfabet als het Nederlands!
           </p>
           <div id="indonesian-vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 3: VERTALER (NEDERLANDS -> BAHASA INDONESIA & BUGINEES / LONTARA) -->
+    <main id="content-translate" class="hidden flex-1 px-4 py-6 pb-24 space-y-5">
+      <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-blueDark bg-brand-blueLight px-2.5 py-1 rounded-lg">
+              🌐 Nusantara Translate
+            </span>
+            <h2 class="text-xl font-extrabold text-slate-800 mt-1.5">Vertaal naar Bahasa & Lontara</h2>
+          </div>
+
+          <!-- Doeltaal filter -->
+          <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-extrabold">
+            <button onclick="setTranslateTarget('both')" id="tr-mode-both" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-800 shadow-2xs transition">
+              Beide
+            </button>
+            <button onclick="setTranslateTarget('indo')" id="tr-mode-indo" class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">
+              🇮🇩 Bahasa
+            </button>
+            <button onclick="setTranslateTarget('lontara')" id="tr-mode-lontara" class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">
+              ᨒᨚ Lontara
+            </button>
+          </div>
+        </div>
+
+        <!-- Nederlands Invoervak (Google Translate stijl) -->
+        <div class="border-2 border-slate-200 focus-within:border-brand-blue rounded-2xl bg-slate-50/60 p-3.5 transition">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">🇳🇱 Nederlands (invoer)</span>
+            <button onclick="clearTranslatorInput()" id="tr-clear-btn" class="hidden text-xs font-bold text-slate-400 hover:text-brand-red px-2 py-0.5 rounded-lg">
+              ✕ Wissen
+            </button>
+          </div>
+          <textarea
+            id="translator-input"
+            rows="2"
+            oninput="runTranslator()"
+            placeholder="Typ een Nederlands woord of zin... bijv. 'goedemorgen', 'ik wil water drinken', 'groot huis'..."
+            class="w-full bg-transparent text-slate-800 font-bold text-base sm:text-lg focus:outline-none resize-none placeholder:text-slate-400 placeholder:font-normal"
+          ></textarea>
+
+          <!-- Snelkeuze suggestie-chips -->
+          <div class="flex flex-wrap gap-1.5 pt-2 mt-2 border-t border-slate-200/70">
+            <span class="text-[11px] font-bold text-slate-400 self-center mr-1">Probeer:</span>
+            <button type="button" onclick="fillTranslatorExample('Hallo')" class="text-xs font-bold bg-white hover:bg-brand-blueLight text-slate-600 hover:text-brand-blueDark border border-slate-200 px-2.5 py-1 rounded-lg transition">Hallo</button>
+            <button type="button" onclick="fillTranslatorExample('Dankjewel')" class="text-xs font-bold bg-white hover:bg-brand-blueLight text-slate-600 hover:text-brand-blueDark border border-slate-200 px-2.5 py-1 rounded-lg transition">Dankjewel</button>
+            <button type="button" onclick="fillTranslatorExample('Hoe gaat het?')" class="text-xs font-bold bg-white hover:bg-brand-blueLight text-slate-600 hover:text-brand-blueDark border border-slate-200 px-2.5 py-1 rounded-lg transition">Hoe gaat het?</button>
+            <button type="button" onclick="fillTranslatorExample('Ik wil water drinken')" class="text-xs font-bold bg-white hover:bg-brand-blueLight text-slate-600 hover:text-brand-blueDark border border-slate-200 px-2.5 py-1 rounded-lg transition">Ik wil water drinken</button>
+            <button type="button" onclick="fillTranslatorExample('Groot huis')" class="text-xs font-bold bg-white hover:bg-brand-blueLight text-slate-600 hover:text-brand-blueDark border border-slate-200 px-2.5 py-1 rounded-lg transition">Groot huis</button>
+            <button type="button" onclick="fillTranslatorExample('Moeder en Vader')" class="text-xs font-bold bg-white hover:bg-brand-blueLight text-slate-600 hover:text-brand-blueDark border border-slate-200 px-2.5 py-1 rounded-lg transition">Moeder en Vader</button>
+          </div>
+        </div>
+
+        <!-- Resultaatkaarten -->
+        <div id="translator-results" class="space-y-3">
+          <!-- Kaart 1: Bahasa Indonesia -->
+          <div id="tr-card-indo" class="border-2 border-brand-blue/30 bg-brand-blueLight/35 rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-blueDark">🇮🇩 Bahasa Indonesia</span>
+              <button type="button" onclick="copyTranslationText('tr-out-indo', this)" class="text-xs font-extrabold bg-white hover:bg-brand-blueLight text-brand-blueDark border border-brand-blue/30 px-2.5 py-1 rounded-lg transition">
+                📋 Kopieer
+              </button>
+            </div>
+            <div id="tr-out-indo" class="text-xl sm:text-2xl font-black text-slate-800 min-h-[32px]">
+              <span class="text-slate-400 font-medium text-sm">Typ hierboven een woord om te vertalen...</span>
+            </div>
+            <div id="tr-note-indo" class="text-xs font-medium text-slate-500 mt-1"></div>
+          </div>
+
+          <!-- Kaart 2: Buginees & Lontara Schrift -->
+          <div id="tr-card-lontara" class="border-2 border-brand-green/35 bg-brand-greenLight/35 rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-greenDark">ᨒᨚ Buginees & Lontara-schrift</span>
+              <button type="button" onclick="copyTranslationText('tr-out-lontara-script', this)" class="text-xs font-extrabold bg-white hover:bg-brand-greenLight text-brand-greenDark border border-brand-green/30 px-2.5 py-1 rounded-lg transition">
+                📋 Kopieer Lontara
+              </button>
+            </div>
+            <div id="tr-out-lontara-script" class="font-lontara text-3xl sm:text-4xl text-slate-800 my-1 min-h-[44px]">
+              <span class="font-sans text-slate-400 font-medium text-sm">Lontara-tekens verschijnen hier...</span>
+            </div>
+            <div id="tr-out-lontara-latin" class="text-sm font-extrabold text-brand-greenDark"></div>
+            <div id="tr-note-lontara" class="text-xs font-medium text-slate-500 mt-0.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra Tool: Directe Buginees/Latijn naar Lontara Omzetter -->
+      <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-purpleDark bg-brand-purple/15 px-2 py-0.5 rounded-md">
+              ✍️ Schrift-omzetter
+            </span>
+            <h3 class="text-base font-extrabold text-slate-800 mt-1">Zet elke naam of Buginees woord om in Lontara</h3>
+          </div>
+        </div>
+        <input
+          type="text"
+          id="lontara-translit-input"
+          oninput="runDirectTransliteration()"
+          placeholder="Typ bijv. je eigen naam (bijv. 'budi', 'sari', 'makassar', 'sulawesi')..."
+          class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-brand-purple focus:outline-none text-sm font-bold text-slate-800"
+        />
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase text-slate-400">Lontara-weergave</div>
+            <div id="lontara-translit-output" class="font-lontara text-3xl text-brand-purpleDark mt-0.5">ᨔᨘᨒᨓᨙᨔᨗ</div>
+            <div id="lontara-translit-syllables" class="text-[11px] font-semibold text-slate-500 mt-0.5">sulawesi → su + la + we + si</div>
+          </div>
+          <button type="button" onclick="copyTranslationText('lontara-translit-output', this)" class="shrink-0 text-xs font-extrabold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3 py-2 rounded-xl">
+            📋 Kopieer
+          </button>
         </div>
       </div>
     </main>
@@ -1370,22 +1481,341 @@
 
     function switchTab(tabName) {
       playSound('tap');
-      const pathBtn = document.getElementById('tab-path');
-      const chartBtn = document.getElementById('tab-chart');
-      const pathContent = document.getElementById('content-path');
-      const chartContent = document.getElementById('content-chart');
+      const tabs = ['path', 'chart', 'translate'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const content = document.getElementById(`content-${t}`);
+        if (!btn || !content) return;
 
-      if (tabName === 'path') {
-        pathBtn.className = 'py-2 px-3 rounded-xl font-extrabold text-sm transition bg-brand-blueLight text-brand-blueDark border-2 border-brand-blue/30';
-        chartBtn.className = 'py-2 px-3 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200/70';
-        pathContent.classList.remove('hidden');
-        chartContent.classList.add('hidden');
-      } else {
-        chartBtn.className = 'py-2 px-3 rounded-xl font-extrabold text-sm transition bg-brand-blueLight text-brand-blueDark border-2 border-brand-blue/30';
-        pathBtn.className = 'py-2 px-3 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200/70';
-        chartContent.classList.remove('hidden');
-        pathContent.classList.add('hidden');
+        if (t === tabName) {
+          btn.className = 'py-2 px-2 sm:px-3 rounded-xl font-extrabold text-xs sm:text-sm transition bg-brand-blueLight text-brand-blueDark border-2 border-brand-blue/30';
+          content.classList.remove('hidden');
+        } else {
+          btn.className = 'py-2 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200/70';
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function openTranslatorFromStart() {
+      playSound('tap');
+      applyActiveCourseUI();
+      document.getElementById('start-screen').classList.add('hidden');
+      switchTab('translate');
+      setTimeout(() => {
+        const inp = document.getElementById('translator-input');
+        if (inp) inp.focus();
+      }, 100);
+    }
+
+    /**
+     * 7B. VERTALER (NEDERLANDS -> BAHASA INDONESIA & BUGINEES / LONTARA)
+     */
+    let translatorTargetMode = 'both';
+
+    // Uitgebreid Nederlands -> Indonesisch & Buginees (Lontara) woordenboek
+    const NL_TRANSLATION_DB = [
+      // Groeten & Uitdrukkingen
+      { nl: ['hallo', 'hoi', 'dag'], indo: 'Halo', bugis: 'tabe’', lontara: 'ᨈᨅᨙ', note: 'Vriendelijke begroeting in beide talen' },
+      { nl: ['hoe gaat het', 'hoe is het'], indo: 'Apa kabar?', bugis: 'maga kareba', lontara: 'ᨆᨁ ᨀᨑᨙᨅ', note: 'Letterlijk: wat is het nieuws?' },
+      { nl: ['het gaat goed', 'goed'], indo: 'Kabar baik / Baik', bugis: 'madeceng', lontara: 'ᨆᨉᨙᨌᨛ', note: 'Wordt gebruikt voor "goed / prima"' },
+      { nl: ['dankjewel', 'dank je', 'bedankt', 'dank u'], indo: 'Terima kasih', bugis: 'tarima kasi', lontara: 'ᨈᨑᨗᨆ ᨀᨔᨗ', note: 'Beleefde dankbetuiging' },
+      { nl: ['graag gedaan', 'geen dank'], indo: 'Sama-sama', bugis: 'pada-pada', lontara: 'ᨄᨉ ᨄᨉ', note: 'Antwoord op dankjewel' },
+      { nl: ['goedemorgen'], indo: 'Selamat pagi', bugis: 'salama’ ele', lontara: 'ᨔᨒᨆ ᨕᨙᨒᨙ', note: 'Begroeting in de ochtend' },
+      { nl: ['goedemiddag'], indo: 'Selamat siang', bugis: 'salama’ esso', lontara: 'ᨔᨒᨆ ᨕᨛᨔᨚ', note: 'Begroeting midden op de dag' },
+      { nl: ['goedenavond', 'goedenacht'], indo: 'Selamat malam', bugis: 'salama’ wenni', lontara: 'ᨔᨒᨆ ᨓᨛᨊᨗ', note: 'Begroeting in de avond/nacht' },
+      { nl: ['pardon', 'excuseer'], indo: 'Permisi', bugis: 'tabe’', lontara: 'ᨈᨅᨙ', note: 'Beleefd om aandacht of doorgang vragen' },
+      { nl: ['sorry', 'het spijt me'], indo: 'Maaf', bugis: 'addampeng', lontara: 'ᨕᨉᨇᨛ', note: 'Excuses aanbieden' },
+      // Voornaamwoorden & Basis
+      { nl: ['ja'], indo: 'Ya', bugis: 'iye’', lontara: 'ᨕᨗᨐᨙ', note: 'Bevestiging' },
+      { nl: ['nee', 'niet'], indo: 'Tidak', bugis: 'de’', lontara: 'ᨉᨙ', note: 'Ontkenning' },
+      { nl: ['ik', 'mijn'], indo: 'Saya', bugis: 'iya’', lontara: 'ᨕᨗᨐ', note: 'Persoonlijk voornaamwoord 1e persoon' },
+      { nl: ['jij', 'jou', 'jouw', 'u'], indo: 'Kamu', bugis: 'iko', lontara: 'ᨕᨗᨀᨚ', note: 'Persoonlijk voornaamwoord 2e persoon' },
+      { nl: ['hij', 'zij'], indo: 'Dia', bugis: 'alena', lontara: 'ᨕᨒᨙᨊ', note: 'In zowel Indonesisch als Buginees geslachtsneutraal' },
+      { nl: ['wij', 'we'], indo: 'Kita', bugis: 'idi’', lontara: 'ᨕᨗᨉᨗ', note: 'Wij samen' },
+      { nl: ['dit', 'deze'], indo: 'Ini', bugis: 'iyae', lontara: 'ᨕᨗᨐᨕᨙ', note: 'Aanwijzend voornaamwoord (dichtbij)' },
+      { nl: ['dat', 'die'], indo: 'Itu', bugis: 'iyaro', lontara: 'ᨕᨗᨐᨑᨚ', note: 'Aanwijzend voornaamwoord (veraf)' },
+      { nl: ['en'], indo: 'Dan', bugis: 'sibawa', lontara: 'ᨔᨗᨅᨓ', note: 'Verbindingswoord' },
+      { nl: ['naar', 'in'], indo: 'Ke / Di', bugis: 'ri', lontara: 'ᨑᨗ', note: 'Voorzetsel van plaats of richting' },
+      // Getallen
+      { nl: ['een', 'één', '1'], indo: 'Satu', bugis: 'seddi', lontara: 'ᨔᨛᨉᨗ', note: 'Telwoord 1' },
+      { nl: ['twee', '2'], indo: 'Dua', bugis: 'dua', lontara: 'ᨉᨘᨕ', note: 'Telwoord 2' },
+      { nl: ['drie', '3'], indo: 'Tiga', bugis: 'tellu', lontara: 'ᨈᨛᨒᨘ', note: 'Telwoord 3' },
+      { nl: ['vier', '4'], indo: 'Empat', bugis: 'eppa’', lontara: 'ᨕᨛᨄ', note: 'Telwoord 4' },
+      { nl: ['vijf', '5'], indo: 'Lima', bugis: 'lima', lontara: 'ᨒᨗᨆ', note: 'Telwoord 5' },
+      { nl: ['zes', '6'], indo: 'Enam', bugis: 'enneng', lontara: 'ᨕᨛᨊᨛ', note: 'Telwoord 6' },
+      { nl: ['zeven', '7'], indo: 'Tujuh', bugis: 'pitu', lontara: 'ᨄᨗᨈᨘ', note: 'Telwoord 7' },
+      { nl: ['acht', '8'], indo: 'Delapan', bugis: 'arua', lontara: 'ᨕᨑᨘᨕ', note: 'Telwoord 8' },
+      { nl: ['negen', '9'], indo: 'Sembilan', bugis: 'asera', lontara: 'ᨕᨔᨙᨑ', note: 'Telwoord 9' },
+      { nl: ['tien', '10'], indo: 'Sepuluh', bugis: 'seppulo', lontara: 'ᨔᨛᨄᨘᨒᨚ', note: 'Telwoord 10' },
+      // Eten & Drinken
+      { nl: ['water'], indo: 'Air', bugis: 'wai', lontara: 'ᨓᨕᨗ', note: 'Drinkwater / water' },
+      { nl: ['rijst', 'gekookte rijst'], indo: 'Nasi', bugis: 'nanre', lontara: 'ᨊᨋᨙ', note: 'Basisvoedsel in Indonesië & Sulawesi' },
+      { nl: ['eten'], indo: 'Makan', bugis: 'manre', lontara: 'ᨆᨋᨙ', note: 'Werkwoord: eten' },
+      { nl: ['drinken'], indo: 'Minum', bugis: 'minung', lontara: 'ᨆᨗᨊᨘ', note: 'Werkwoord: drinken' },
+      { nl: ['koffie'], indo: 'Kopi', bugis: 'kopi', lontara: 'ᨀᨚᨄᨗ', note: 'Koffie' },
+      { nl: ['thee'], indo: 'Teh', bugis: 'te', lontara: 'ᨈᨙ', note: 'Thee' },
+      { nl: ['suiker'], indo: 'Gula', bugis: 'gula', lontara: 'ᨁᨘᨒ', note: 'Suiker' },
+      { nl: ['vis'], indo: 'Ikan', bugis: 'bale', lontara: 'ᨅᨒᨙ', note: 'Vis' },
+      { nl: ['kip', 'vogel'], indo: 'Ayam', bugis: 'manu’', lontara: 'ᨆᨊᨘ', note: 'Kip / gevogelte' },
+      { nl: ['lekker', 'heerlijk'], indo: 'Enak', bugis: 'manyameng', lontara: 'ᨆᨎᨆᨛ', note: 'Smaakvol / lekker' },
+      // Familie & Mensen
+      { nl: ['moeder', 'mama', 'mevrouw'], indo: 'Ibu', bugis: 'ina / indo’', lontara: 'ᨕᨗᨊ', note: 'Moeder' },
+      { nl: ['vader', 'papa', 'meneer'], indo: 'Bapak', bugis: 'ama / ambo’', lontara: 'ᨕᨆ', note: 'Vader' },
+      { nl: ['kind'], indo: 'Anak', bugis: 'ana’', lontara: 'ᨕᨊ', note: 'Kind' },
+      { nl: ['mens', 'persoon', 'mensen'], indo: 'Orang', bugis: 'tau', lontara: 'ᨈᨕᨘ', note: 'Mens / persoon' },
+      { nl: ['vriend', 'vriendin'], indo: 'Teman', bugis: 'sibawa / sellao', lontara: 'ᨔᨛᨒᨕᨚ', note: 'Vriend' },
+      // Plaatsen, Natuur & Eigenschappen
+      { nl: ['huis', 'woning'], indo: 'Rumah', bugis: 'bola', lontara: 'ᨅᨚᨒ', note: 'Huis' },
+      { nl: ['groot huis'], indo: 'Rumah besar', bugis: 'bola loppo', lontara: 'ᨅᨚᨒ ᨒᨚᨄᨚ', note: 'In beide talen staat het bijvoeglijk naamwoord achter het zelfstandig naamwoord!' },
+      { nl: ['groot'], indo: 'Besar', bugis: 'loppo', lontara: 'ᨒᨚᨄᨚ', note: 'Groot' },
+      { nl: ['klein'], indo: 'Kecil', bugis: 'biccu’', lontara: 'ᨅᨗᨌᨘ', note: 'Klein' },
+      { nl: ['oog', 'ogen'], indo: 'Mata', bugis: 'mata', lontara: 'ᨆᨈ', note: 'Oog (hetzelfde woord in Indonesisch en Buginees!)' },
+      { nl: ['hand', 'handen'], indo: 'Tangan', bugis: 'lima', lontara: 'ᨒᨗᨆ', note: 'Hand' },
+      { nl: ['hoofd'], indo: 'Kepala', bugis: 'ulu', lontara: 'ᨕᨘᨒᨘ', note: 'Hoofd' },
+      { nl: ['vuur'], indo: 'Api', bugis: 'api', lontara: 'ᨕᨄᨗ', note: 'Vuur' },
+      { nl: ['steen'], indo: 'Batu', bugis: 'batu', lontara: 'ᨅᨈᨘ', note: 'Steen' },
+      { nl: ['aarde', 'land', 'grond'], indo: 'Tanah', bugis: 'tana', lontara: 'ᨈᨊ', note: 'Land / aarde' },
+      { nl: ['hond'], indo: 'Anjing', bugis: 'asu', lontara: 'ᨕᨔᨘ', note: 'Hond' },
+      { nl: ['boom', 'hout'], indo: 'Pohon / Kayu', bugis: 'aju', lontara: 'ᨕᨍᨘ', note: 'Boom / hout' },
+      { nl: ['markt'], indo: 'Pasar', bugis: 'pasa’', lontara: 'ᨄᨔ', note: 'Markt' },
+      { nl: ['strand'], indo: 'Pantai', bugis: 'wiring tasi’', lontara: 'ᨓᨗᨑᨗ ᨈᨔᨗ', note: 'Strand / kust' },
+      { nl: ['dag', 'zon'], indo: 'Hari / Matahari', bugis: 'esso', lontara: 'ᨕᨛᨔᨚ', note: 'Dag / zon' },
+      { nl: ['nacht'], indo: 'Malam', bugis: 'wenni', lontara: 'ᨓᨛᨊᨗ', note: 'Nacht' },
+      { nl: ['vandaag'], indo: 'Hari ini', bugis: 'esso iyae', lontara: 'ᨕᨛᨔᨚ ᨕᨗᨐᨕᨙ', note: 'Vandaag' },
+      { nl: ['morgen'], indo: 'Besok', bugis: 'baja', lontara: 'ᨅᨍ', note: 'Morgen' },
+      { nl: ['nu'], indo: 'Sekarang', bugis: 'makkokkoe', lontara: 'ᨆᨀᨚᨀᨚᨕᨙ', note: 'Nu' },
+      { nl: ['mooi', 'prachtig'], indo: 'Bagus / Cantik', bugis: 'makessing', lontara: 'ᨆᨀᨛᨔᨗ', note: 'Mooi / fraai' },
+      { nl: ['duur'], indo: 'Mahal', bugis: 'masuli’', lontara: 'ᨆᨔᨘᨒᨗ', note: 'Duur' },
+      { nl: ['goedkoop'], indo: 'Murah', bugis: 'masempo', lontara: 'ᨆᨔᨛᨇᨚ', note: 'Goedkoop' },
+      { nl: ['willen', 'wil'], indo: 'Mau', bugis: 'maelo’', lontara: 'ᨆᨕᨙᨒᨚ', note: 'Willen' },
+      { nl: ['gaan', 'ga'], indo: 'Pergi', bugis: 'lao', lontara: 'ᨒᨕᨚ', note: 'Gaan' },
+      { nl: ['leren', 'studeer', 'studeren'], indo: 'Belajar', bugis: 'magguru', lontara: 'ᨆᨁᨘᨑᨘ', note: 'Leren / studeren' }
+    ];
+
+    // Fonetische omzetter van Latijns schrift (Buginees/namen) naar Lontara tekens
+    function latinToLontara(text) {
+      const clean = String(text || '')
+        .toLowerCase()
+        .replace(/[’']/g, '')
+        .trim();
+      if (!clean) return { script: '', syllables: [] };
+
+      const digraphMap = {
+        'ngk': 'ᨃ',
+        'mp': 'ᨇ',
+        'nr': 'ᨋ',
+        'nc': 'ᨏ',
+        'ng': 'ᨂ',
+        'ny': 'ᨎ'
+      };
+      const singleMap = {
+        'k': 'ᨀ', 'g': 'ᨁ', 'p': 'ᨄ', 'b': 'ᨅ', 'm': 'ᨆ',
+        't': 'ᨈ', 'd': 'ᨉ', 'n': 'ᨊ', 'c': 'ᨌ', 'j': 'ᨍ',
+        'y': 'ᨐ', 'r': 'ᨑ', 'l': 'ᨒ', 'w': 'ᨓ', 's': 'ᨔ',
+        'h': 'ᨖ', 'f': 'ᨄ', 'v': 'ᨅ', 'z': 'ᨍ', 'q': 'ᨀ', 'x': 'ᨀ'
+      };
+      const vowelMarks = {
+        'a': '',
+        'i': '\u1A17',
+        'u': '\u1A18',
+        'e': '\u1A19',
+        'é': '\u1A19',
+        'o': '\u1A1A',
+        'ə': '\u1A1B'
+      };
+
+      const words = clean.split(/\s+/);
+      const outWords = [];
+      const allSyllables = [];
+
+      words.forEach(w => {
+        let i = 0;
+        let wordScript = '';
+        while (i < w.length) {
+          if (!/[a-zéə]/.test(w[i])) {
+            i++;
+            continue;
+          }
+          let consChar = null;
+          let consLabel = '';
+
+          // Check 3-letter en 2-letter medeklinkercombinaties
+          const tri = w.slice(i, i + 3);
+          const di = w.slice(i, i + 2);
+          if (digraphMap[tri]) {
+            consChar = digraphMap[tri];
+            consLabel = tri;
+            i += 3;
+          } else if (digraphMap[di]) {
+            consChar = digraphMap[di];
+            consLabel = di;
+            i += 2;
+          } else if (singleMap[w[i]]) {
+            consChar = singleMap[w[i]];
+            consLabel = w[i];
+            i += 1;
+          }
+
+          // Check klinker na medeklinker (of losse klinker op ᨕ)
+          const nextCh = w[i];
+          if (consChar) {
+            if (nextCh && Object.prototype.hasOwnProperty.call(vowelMarks, nextCh)) {
+              wordScript += consChar + vowelMarks[nextCh];
+              allSyllables.push(consLabel + nextCh);
+              i += 1;
+            } else {
+              // In Lontara krijgt een eindmedeklinker óf de basisvorm (met impliciete a)
+              wordScript += consChar;
+              allSyllables.push(consLabel + '(a)');
+            }
+          } else if (Object.prototype.hasOwnProperty.call(vowelMarks, nextCh)) {
+            wordScript += 'ᨕ' + vowelMarks[nextCh];
+            allSyllables.push(nextCh);
+            i += 1;
+          } else {
+            i += 1;
+          }
+        }
+        if (wordScript) outWords.push(wordScript);
+      });
+
+      return { script: outWords.join(' '), syllables: allSyllables };
+    }
+
+    function setTranslateTarget(mode) {
+      playSound('tap');
+      translatorTargetMode = mode;
+      ['both', 'indo', 'lontara'].forEach(m => {
+        const btn = document.getElementById(`tr-mode-${m}`);
+        if (!btn) return;
+        btn.className = (m === mode)
+          ? 'px-2.5 py-1.5 rounded-lg bg-white text-slate-800 shadow-2xs transition'
+          : 'px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
+      });
+
+      document.getElementById('tr-card-indo').classList.toggle('hidden', mode === 'lontara');
+      document.getElementById('tr-card-lontara').classList.toggle('hidden', mode === 'indo');
+    }
+
+    function fillTranslatorExample(phrase) {
+      playSound('tap');
+      const inp = document.getElementById('translator-input');
+      if (!inp) return;
+      inp.value = phrase;
+      runTranslator();
+    }
+
+    function clearTranslatorInput() {
+      playSound('tap');
+      const inp = document.getElementById('translator-input');
+      if (inp) inp.value = '';
+      runTranslator();
+    }
+
+    function runTranslator() {
+      const inp = document.getElementById('translator-input');
+      const clearBtn = document.getElementById('tr-clear-btn');
+      const outIndo = document.getElementById('tr-out-indo');
+      const noteIndo = document.getElementById('tr-note-indo');
+      const outLonScript = document.getElementById('tr-out-lontara-script');
+      const outLonLatin = document.getElementById('tr-out-lontara-latin');
+      const noteLon = document.getElementById('tr-note-lontara');
+
+      if (!inp) return;
+      const raw = inp.value;
+      const cleaned = raw.toLowerCase().replace(/[?!.,;:"]/g, '').trim();
+
+      if (clearBtn) clearBtn.classList.toggle('hidden', raw.length === 0);
+
+      if (!cleaned) {
+        outIndo.innerHTML = '<span class="text-slate-400 font-medium text-sm">Typ hierboven een woord om te vertalen...</span>';
+        noteIndo.textContent = '';
+        outLonScript.innerHTML = '<span class="font-sans text-slate-400 font-medium text-sm">Lontara-tekens verschijnen hier...</span>';
+        outLonLatin.textContent = '';
+        noteLon.textContent = '';
+        return;
       }
+
+      // 1. Zoek eerst naar een exacte zin- of woordmatch
+      const exactMatch = NL_TRANSLATION_DB.find(item => item.nl.includes(cleaned));
+      if (exactMatch) {
+        outIndo.textContent = exactMatch.indo;
+        noteIndo.textContent = `💡 ${exactMatch.note}`;
+        outLonScript.textContent = exactMatch.lontara;
+        outLonLatin.textContent = `Buginees: "${exactMatch.bugis}"`;
+        noteLon.textContent = `Lettergrepen: ${latinToLontara(exactMatch.bugis).syllables.join(' • ')}`;
+        return;
+      }
+
+      // 2. Woord-voor-woord vertaling voor Nederlandse zinnen
+      const words = cleaned.split(/\s+/);
+      const indoParts = [];
+      const bugisParts = [];
+      const lontaraParts = [];
+      let matchedCount = 0;
+
+      words.forEach(w => {
+        const found = NL_TRANSLATION_DB.find(item => item.nl.includes(w));
+        if (found) {
+          matchedCount++;
+          indoParts.push(found.indo.split('/')[0].trim());
+          const cleanBugis = found.bugis.split('/')[0].trim();
+          bugisParts.push(cleanBugis);
+          lontaraParts.push(found.lontara.split(' ')[0]);
+        } else {
+          indoParts.push(`[${w}]`);
+          bugisParts.push(w);
+          const translit = latinToLontara(w);
+          lontaraParts.push(translit.script || w);
+        }
+      });
+
+      const formattedIndo = indoParts.join(' ');
+      outIndo.textContent = formattedIndo.charAt(0).toUpperCase() + formattedIndo.slice(1);
+      noteIndo.textContent = matchedCount === words.length
+        ? '✅ Alle woorden herkend en vertaald vanuit het woordenboek!'
+        : `ℹ️ ${matchedCount} van ${words.length} woorden direct vertaald (onbekende woorden staan tussen [ ]).`;
+
+      outLonScript.textContent = lontaraParts.join(' ');
+      outLonLatin.textContent = `Buginees / Fonetisch: "${bugisParts.join(' ')}"`;
+      noteLon.textContent = matchedCount === words.length
+        ? '✅ Omgezet naar Buginees & Lontara-schrift.'
+        : 'ℹ️ Onbekende woorden zijn fonetisch omgezet naar Lontara-tekens.';
+    }
+
+    function runDirectTransliteration() {
+      const inp = document.getElementById('lontara-translit-input');
+      const out = document.getElementById('lontara-translit-output');
+      const syl = document.getElementById('lontara-translit-syllables');
+      if (!inp || !out || !syl) return;
+
+      const val = inp.value.trim() || 'sulawesi';
+      const res = latinToLontara(val);
+      out.textContent = res.script || '—';
+      syl.textContent = res.syllables.length > 0
+        ? `${val.toLowerCase()} → ${res.syllables.join(' + ')}`
+        : 'Typ letters om te zetten naar Lontara';
+    }
+
+    function copyTranslationText(elementId, btnEl) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.textContent.trim();
+      if (!text || text.startsWith('Typ hierboven') || text.startsWith('Lontara-tekens')) return;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        playSound('tap');
+        const origText = btnEl.textContent;
+        btnEl.textContent = '✓ Gekopieerd!';
+        setTimeout(() => { btnEl.textContent = origText; }, 1400);
+      } catch (e) {}
+      tempInput.remove();
     }
 
     function scrollToChapter(chapterId) {
