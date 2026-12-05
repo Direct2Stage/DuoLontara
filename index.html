@@ -126,9 +126,63 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Interactieve klikbare woorden met stippellijn */
+    .dict-word {
+      border-bottom: 2px dotted #1cb0f6;
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 0 3px;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      display: inline-block;
+    }
+    .dict-word:hover, .dict-word:active {
+      background-color: #ddf4ff;
+      color: #1899d6;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col select-none">
+
+  <!-- ==================== POPUP: WOORDVERTALING & UITLEG ==================== -->
+  <div id="word-popup-overlay" onclick="closeWordPopup(event)" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border-2 border-brand-blue/40 animate-pop relative">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-brand-blueLight text-brand-blueDark flex items-center justify-center text-base font-black">📖</span>
+          <div>
+            <span id="wp-lang-badge" class="text-[10px] font-extrabold uppercase tracking-wider text-brand-blueDark bg-brand-blueLight px-2 py-0.5 rounded-md">Woordenboek</span>
+            <span id="wp-pos-badge" class="ml-1 text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">Woordsoort</span>
+          </div>
+        </div>
+        <button onclick="closeWordPopup()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-sm flex items-center justify-center" title="Sluiten">
+          ✕
+        </button>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center mb-3">
+        <div id="wp-script" class="hidden font-lontara text-4xl text-brand-blueDark mb-1"></div>
+        <div id="wp-word" class="text-2xl font-black text-slate-800"></div>
+        <div id="wp-phonetic" class="text-xs font-semibold text-slate-500 mt-0.5"></div>
+      </div>
+
+      <div class="space-y-2.5 text-left">
+        <div class="bg-brand-greenLight/45 border border-brand-green/30 rounded-xl p-3">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-brand-greenDark">Nederlandse betekenis</div>
+          <div id="wp-translation" class="text-base font-extrabold text-slate-800 mt-0.5"></div>
+        </div>
+
+        <div id="wp-breakdown-box" class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Opbouw & Geheugensteuntje</div>
+          <div id="wp-breakdown" class="text-xs font-medium text-amber-950 mt-0.5 leading-relaxed"></div>
+        </div>
+      </div>
+
+      <button onclick="closeWordPopup()" class="duo-btn mt-4 w-full py-2.5 px-4 rounded-xl bg-brand-blue text-white font-extrabold text-xs uppercase tracking-wider border-b-4 border-brand-blueDark">
+        Sluiten
+      </button>
+    </div>
+  </div>
 
   <!-- ==================== WELKOMST / TAALKEUZE & HERVAT SCHERM ==================== -->
   <div id="start-screen" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -547,126 +601,216 @@
      */
     const INDONESIAN_VOCAB = [
       // Groeten & Beleefdheid
-      { indo: 'Halo', nl: 'Hallo', cat: 'Groeten', hint: 'De makkelijkste en vriendelijkste begroeting in Indonesië!' },
-      { indo: 'Apa kabar?', nl: 'Hoe gaat het?', cat: 'Groeten', hint: 'Letterlijk: "Wat is het nieuws?" (kabar = nieuws).' },
-      { indo: 'Kabar baik', nl: 'Het gaat goed', cat: 'Groeten', hint: '"Baik" betekent goed.' },
-      { indo: 'Terima kasih', nl: 'Dankjewel', cat: 'Groeten', hint: 'Letterlijk: "Ontvang liefde/genegenheid".' },
-      { indo: 'Sama-sama', nl: 'Graag gedaan', cat: 'Groeten', hint: 'Het vaste antwoord op terima kasih.' },
-      { indo: 'Selamat pagi', nl: 'Goedemorgen', cat: 'Groeten', hint: 'Gebruik je van zonsopgang tot ongeveer 11:00 uur.' },
-      { indo: 'Selamat siang', nl: 'Goedemiddag', cat: 'Groeten', hint: 'Gebruik je midden op de dag (11:00 - 15:00 uur).' },
-      { indo: 'Selamat malam', nl: 'Goedenavond', cat: 'Groeten', hint: 'Malam betekent avond / nacht.' },
-      { indo: 'Permisi', nl: 'Pardon / Excuseer', cat: 'Groeten', hint: 'Zeg je als je ergens langsloopt of aandacht vraagt.' },
-      { indo: 'Maaf', nl: 'Sorry / Het spijt me', cat: 'Groeten', hint: 'Kort en krachtig om excuses aan te bieden.' },
+      { indo: 'Halo', nl: 'Hallo', pos: 'Begroeting', cat: 'Groeten', hint: 'De makkelijkste en vriendelijkste begroeting in Indonesië!' },
+      { indo: 'Apa kabar?', nl: 'Hoe gaat het?', pos: 'Uitdrukking', cat: 'Groeten', hint: 'Letterlijk: "Wat is het nieuws?" (apa = wat, kabar = nieuws).' },
+      { indo: 'Kabar baik', nl: 'Het gaat goed', pos: 'Uitdrukking', cat: 'Groeten', hint: '"Kabar" = nieuws/bericht, "baik" = goed.' },
+      { indo: 'Terima kasih', nl: 'Dankjewel', pos: 'Uitdrukking', cat: 'Groeten', hint: 'Letterlijk: "Ontvang liefde/genegenheid" (terima = ontvangen, kasih = liefde).' },
+      { indo: 'Sama-sama', nl: 'Graag gedaan', pos: 'Uitdrukking', cat: 'Groeten', hint: 'Het vaste antwoord op terima kasih ("gelijk-gelijk").' },
+      { indo: 'Selamat pagi', nl: 'Goedemorgen', pos: 'Begroeting', cat: 'Groeten', hint: 'Selamat = voorspoed/gegroet, pagi = ochtend (tot ca. 11:00 uur).' },
+      { indo: 'Selamat siang', nl: 'Goedemiddag', pos: 'Begroeting', cat: 'Groeten', hint: 'Siang = midden op de dag (11:00 - 15:00 uur).' },
+      { indo: 'Selamat malam', nl: 'Goedenavond', pos: 'Begroeting', cat: 'Groeten', hint: 'Malam = avond / nacht.' },
+      { indo: 'Permisi', nl: 'Pardon / Excuseer', pos: 'Begroeting', cat: 'Groeten', hint: 'Zeg je als je ergens langsloopt of beleefd aandacht vraagt.' },
+      { indo: 'Maaf', nl: 'Sorry / Het spijt me', pos: 'Tussenwerpsel', cat: 'Groeten', hint: 'Kort en krachtig om excuses aan te bieden.' },
       // Basiswoordjes & Voornaamwoorden
-      { indo: 'Ya', nl: 'Ja', cat: 'Basis', hint: 'Klinkt precies als het Nederlandse "ja"!' },
-      { indo: 'Tidak', nl: 'Nee / Niet', cat: 'Basis', hint: 'Gebruik je om iets te ontkennen of "nee" te zeggen.' },
-      { indo: 'Saya', nl: 'Ik / Mijn', cat: 'Basis', hint: 'Beleefd en standaard voor "ik".' },
-      { indo: 'Kamu', nl: 'Jij / Jouw', cat: 'Basis', hint: 'Informeel voor "jij" onder vrienden of leeftijdsgenoten.' },
-      { indo: 'Dia', nl: 'Hij / Zij', cat: 'Basis', hint: 'In het Indonesisch is "dia" zowel hij als zij!' },
-      { indo: 'Kita', nl: 'Wij (inclusief jij)', cat: 'Basis', hint: 'Betekent "wij samen" inclusief de luisteraar.' },
-      { indo: 'Ini', nl: 'Dit / Deze', cat: 'Basis', hint: 'Wijst iets dichtbij aan: "ini buku" = dit boek.' },
-      { indo: 'Itu', nl: 'Dat / Die', cat: 'Basis', hint: 'Wijst iets verder weg aan.' },
+      { indo: 'Ya', nl: 'Ja', pos: 'Bijwoord', cat: 'Basis', hint: 'Klinkt precies als het Nederlandse "ja"!' },
+      { indo: 'Tidak', nl: 'Nee / Niet', pos: 'Bijwoord', cat: 'Basis', hint: 'Gebruik je om werkwoorden/bijvoeglijke naamwoorden te ontkennen of "nee" te zeggen.' },
+      { indo: 'Saya', nl: 'Ik / Mijn', pos: 'Voornaamwoord', cat: 'Basis', hint: 'Beleefd en standaard voor "ik" (en achter een zelfstandig naamwoord: "mijn").' },
+      { indo: 'Kamu', nl: 'Jij / Jouw', pos: 'Voornaamwoord', cat: 'Basis', hint: 'Informeel voor "jij" onder vrienden of leeftijdsgenoten.' },
+      { indo: 'Dia', nl: 'Hij / Zij', pos: 'Voornaamwoord', cat: 'Basis', hint: 'In het Indonesisch is "dia" zowel hij als zij!' },
+      { indo: 'Kita', nl: 'Wij (inclusief jij)', pos: 'Voornaamwoord', cat: 'Basis', hint: 'Betekent "wij samen" inclusief de luisteraar.' },
+      { indo: 'Ini', nl: 'Dit / Deze', pos: 'Aanwijzend vnw.', cat: 'Basis', hint: 'Wijst iets dichtbij aan: "ini buku" = dit boek.' },
+      { indo: 'Itu', nl: 'Dat / Die', pos: 'Aanwijzend vnw.', cat: 'Basis', hint: 'Wijst iets verder weg aan.' },
+      { indo: 'Dan', nl: 'En', pos: 'Voegwoord', cat: 'Basis', hint: 'Verbindt twee woorden of zinsdelen: "ibu dan bapak".' },
+      { indo: 'Ke', nl: 'Naar (richting)', pos: 'Voorzetsel', cat: 'Basis', hint: 'Geeft richting aan: "pergi ke pasar" = naar de markt gaan.' },
       // Getallen
-      { indo: 'Satu', nl: 'Één (1)', cat: 'Getallen', hint: '1 = satu.' },
-      { indo: 'Dua', nl: 'Twee (2)', cat: 'Getallen', hint: '2 = dua (hetzelfde als in het Buginees!).' },
-      { indo: 'Tiga', nl: 'Drie (3)', cat: 'Getallen', hint: '3 = tiga.' },
-      { indo: 'Empat', nl: 'Vier (4)', cat: 'Getallen', hint: '4 = empat.' },
-      { indo: 'Lima', nl: 'Vijf (5)', cat: 'Getallen', hint: '5 = lima (ook in het Buginees!).' },
-      { indo: 'Enam', nl: 'Zes (6)', cat: 'Getallen', hint: '6 = enam.' },
-      { indo: 'Tujuh', nl: 'Zeven (7)', cat: 'Getallen', hint: '7 = tujuh.' },
-      { indo: 'Delapan', nl: 'Acht (8)', cat: 'Getallen', hint: '8 = delapan.' },
-      { indo: 'Sembilan', nl: 'Negen (9)', cat: 'Getallen', hint: '9 = sembilan.' },
-      { indo: 'Sepuluh', nl: 'Tien (10)', cat: 'Getallen', hint: '10 = sepuluh.' },
+      { indo: 'Satu', nl: 'Één (1)', pos: 'Telwoord', cat: 'Getallen', hint: '1 = satu.' },
+      { indo: 'Dua', nl: 'Twee (2)', pos: 'Telwoord', cat: 'Getallen', hint: '2 = dua (hetzelfde als in het Buginees!).' },
+      { indo: 'Tiga', nl: 'Drie (3)', pos: 'Telwoord', cat: 'Getallen', hint: '3 = tiga.' },
+      { indo: 'Empat', nl: 'Vier (4)', pos: 'Telwoord', cat: 'Getallen', hint: '4 = empat.' },
+      { indo: 'Lima', nl: 'Vijf (5)', pos: 'Telwoord', cat: 'Getallen', hint: '5 = lima (ook in het Buginees!).' },
+      { indo: 'Enam', nl: 'Zes (6)', pos: 'Telwoord', cat: 'Getallen', hint: '6 = enam.' },
+      { indo: 'Tujuh', nl: 'Zeven (7)', pos: 'Telwoord', cat: 'Getallen', hint: '7 = tujuh.' },
+      { indo: 'Delapan', nl: 'Acht (8)', pos: 'Telwoord', cat: 'Getallen', hint: '8 = delapan.' },
+      { indo: 'Sembilan', nl: 'Negen (9)', pos: 'Telwoord', cat: 'Getallen', hint: '9 = sembilan.' },
+      { indo: 'Sepuluh', nl: 'Tien (10)', pos: 'Telwoord', cat: 'Getallen', hint: '10 = sepuluh.' },
       // Eten & Drinken
-      { indo: 'Air', nl: 'Water', cat: 'Eten & Drinken', hint: 'Spreek uit als "a-ier". "Air putih" is gewoon drinkwater.' },
-      { indo: 'Nasi', nl: 'Gekookte rijst', cat: 'Eten & Drinken', hint: 'Bekend van "nasi goreng" (gebakken rijst)!' },
-      { indo: 'Makan', nl: 'Eten', cat: 'Eten & Drinken', hint: '"Saya mau makan" = Ik wil eten.' },
-      { indo: 'Minum', nl: 'Drinken', cat: 'Eten & Drinken', hint: '"Minum air" = water drinken.' },
-      { indo: 'Kopi', nl: 'Koffie', cat: 'Eten & Drinken', hint: 'Indonesië is beroemd om zijn kopi!' },
-      { indo: 'Teh', nl: 'Thee', cat: 'Eten & Drinken', hint: '"Es teh" = ijsthee.' },
-      { indo: 'Enak', nl: 'Lekker', cat: 'Eten & Drinken', hint: 'Zeg "enak sekali!" als het eten heerlijk is.' },
-      { indo: 'Pedas', nl: 'Pittig / Scherp', cat: 'Eten & Drinken', hint: 'Handig om te vragen bij sambal: "tidak pedas" (niet pittig).' },
+      { indo: 'Air', nl: 'Water', pos: 'Zelfst. naamwoord', cat: 'Eten & Drinken', hint: 'Spreek uit als "a-ier". "Air putih" is gewoon drinkwater.' },
+      { indo: 'Nasi', nl: 'Gekookte rijst', pos: 'Zelfst. naamwoord', cat: 'Eten & Drinken', hint: 'Bekend van "nasi goreng" (gebakken rijst)!' },
+      { indo: 'Makan', nl: 'Eten', pos: 'Werkwoord', cat: 'Eten & Drinken', hint: '"Saya mau makan" = Ik wil eten.' },
+      { indo: 'Minum', nl: 'Drinken', pos: 'Werkwoord', cat: 'Eten & Drinken', hint: '"Minum air" = water drinken.' },
+      { indo: 'Kopi', nl: 'Koffie', pos: 'Zelfst. naamwoord', cat: 'Eten & Drinken', hint: 'Indonesië is beroemd om zijn kopi!' },
+      { indo: 'Teh', nl: 'Thee', pos: 'Zelfst. naamwoord', cat: 'Eten & Drinken', hint: '"Es teh" = ijsthee.' },
+      { indo: 'Enak', nl: 'Lekker', pos: 'Bijv. naamwoord', cat: 'Eten & Drinken', hint: 'Zeg "enak sekali!" als het eten heerlijk is.' },
+      { indo: 'Pedas', nl: 'Pittig / Scherp', pos: 'Bijv. naamwoord', cat: 'Eten & Drinken', hint: 'Handig om te vragen bij sambal: "tidak pedas" (niet pittig).' },
       // Familie & Mensen
-      { indo: 'Ibu', nl: 'Moeder / Mevrouw', cat: 'Familie', hint: 'Wordt ook gebruikt als beleefde aanspreekvorm voor vrouwen.' },
-      { indo: 'Bapak', nl: 'Vader / Meneer', cat: 'Familie', hint: 'Beleefde aanspreekvorm voor mannen.' },
-      { indo: 'Anak', nl: 'Kind', cat: 'Familie', hint: '"Anak kecil" = klein kind.' },
-      { indo: 'Teman', nl: 'Vriend / Vriendin', cat: 'Familie', hint: '"Teman baik" = goede vriend.' },
-      { indo: 'Orang', nl: 'Mens / Persoon', cat: 'Familie', hint: '"Orang Belanda" = Nederlander.' },
+      { indo: 'Ibu', nl: 'Moeder / Mevrouw', pos: 'Zelfst. naamwoord', cat: 'Familie', hint: 'Wordt ook gebruikt als beleefde aanspreekvorm voor vrouwen.' },
+      { indo: 'Bapak', nl: 'Vader / Meneer', pos: 'Zelfst. naamwoord', cat: 'Familie', hint: 'Beleefde aanspreekvorm voor mannen.' },
+      { indo: 'Anak', nl: 'Kind', pos: 'Zelfst. naamwoord', cat: 'Familie', hint: '"Anak kecil" = klein kind.' },
+      { indo: 'Teman', nl: 'Vriend / Vriendin', pos: 'Zelfst. naamwoord', cat: 'Familie', hint: '"Teman baik" = goede vriend.' },
+      { indo: 'Orang', nl: 'Mens / Persoon', pos: 'Zelfst. naamwoord', cat: 'Familie', hint: '"Orang Belanda" = Nederlander.' },
       // Reizen, Plaatsen & Tijd
-      { indo: 'Rumah', nl: 'Huis', cat: 'Plaatsen', hint: '"Di rumah" = thuis.' },
-      { indo: 'Jalan', nl: 'Straat / Lopen', cat: 'Plaatsen', hint: '"Jalan-jalan" = lekker wandelen / op pad gaan.' },
-      { indo: 'Pasar', nl: 'Markt', cat: 'Plaatsen', hint: 'Het bekende woord "bazaar" komt van pasar!' },
-      { indo: 'Pantai', nl: 'Strand', cat: 'Plaatsen', hint: 'Indonesië heeft duizenden prachtige pantai.' },
-      { indo: 'Hari ini', nl: 'Vandaag', cat: 'Tijd', hint: '"Hari" = dag, "ini" = deze -> vandaag.' },
-      { indo: 'Besok', nl: 'Morgen', cat: 'Tijd', hint: '"Sampai besok" = tot morgen!' },
-      { indo: 'Sekarang', nl: 'Nu', cat: 'Tijd', hint: 'Betekent "op dit moment / nu".' },
+      { indo: 'Rumah', nl: 'Huis', pos: 'Zelfst. naamwoord', cat: 'Plaatsen', hint: '"Di rumah" = thuis.' },
+      { indo: 'Jalan', nl: 'Straat / Lopen', pos: 'Zelfst./Werkwoord', cat: 'Plaatsen', hint: '"Jalan-jalan" = lekker wandelen / op pad gaan.' },
+      { indo: 'Pasar', nl: 'Markt', pos: 'Zelfst. naamwoord', cat: 'Plaatsen', hint: 'Het bekende woord "bazaar" komt van pasar!' },
+      { indo: 'Pantai', nl: 'Strand', pos: 'Zelfst. naamwoord', cat: 'Plaatsen', hint: 'Indonesië heeft duizenden prachtige pantai.' },
+      { indo: 'Hari ini', nl: 'Vandaag', pos: 'Bijwoord van tijd', cat: 'Tijd', hint: '"Hari" = dag, "ini" = deze -> vandaag.' },
+      { indo: 'Besok', nl: 'Morgen', pos: 'Bijwoord van tijd', cat: 'Tijd', hint: '"Sampai besok" = tot morgen!' },
+      { indo: 'Sekarang', nl: 'Nu', pos: 'Bijwoord van tijd', cat: 'Tijd', hint: 'Betekent "op dit moment / nu".' },
       // Bijvoeglijke naamwoorden & Werkwoorden
-      { indo: 'Besar', nl: 'Groot', cat: 'Eigenschappen', hint: '"Rumah besar" = groot huis.' },
-      { indo: 'Kecil', nl: 'Klein', cat: 'Eigenschappen', hint: 'Spreek de "c" uit als "tsj": ketsjiel.' },
-      { indo: 'Bagus', nl: 'Mooi / Goed', cat: 'Eigenschappen', hint: 'Veelgebruikt compliment: "Bagus!"' },
-      { indo: 'Mahal', nl: 'Duur', cat: 'Eigenschappen', hint: 'Handig op de markt als iets te duur is.' },
-      { indo: 'Murah', nl: 'Goedkoop', cat: 'Eigenschappen', hint: 'Het tegenovergestelde van mahal.' },
-      { indo: 'Mau', nl: 'Willen', cat: 'Werkwoorden', hint: '"Saya mau..." = Ik wil...' },
-      { indo: 'Pergi', nl: 'Gaan / Vertrekken', cat: 'Werkwoorden', hint: '"Pergi ke pasar" = naar de markt gaan.' },
-      { indo: 'Belajar', nl: 'Leren / Studeren', cat: 'Werkwoorden', hint: '"Belajar bahasa Indonesia" = Indonesisch leren!' }
-    ];
-
-    const INDONESIAN_SENTENCES = [
-      { tokens: ['Apa', 'kabar'], nl: 'Hoe gaat het?', literal: 'Apa kabar' },
-      { tokens: ['Terima', 'kasih'], nl: 'Dankjewel', literal: 'Terima kasih' },
-      { tokens: ['Selamat', 'pagi'], nl: 'Goedemorgen', literal: 'Selamat pagi' },
-      { tokens: ['Selamat', 'malam'], nl: 'Goedenavond', literal: 'Selamat malam' },
-      { tokens: ['Saya', 'mau', 'makan'], nl: 'Ik wil eten', literal: 'Saya mau makan' },
-      { tokens: ['Saya', 'minum', 'air'], nl: 'Ik drink water', literal: 'Saya minum air' },
-      { tokens: ['Nasi', 'ini', 'enak'], nl: 'Deze rijst is lekker', literal: 'Nasi ini enak' },
-      { tokens: ['Rumah', 'ini', 'besar'], nl: 'Dit huis is groot', literal: 'Rumah ini besar' },
-      { tokens: ['Saya', 'belajar', 'hari ini'], nl: 'Ik leer vandaag', literal: 'Saya belajar hari ini' },
-      { tokens: ['Kopi', 'tidak', 'mahal'], nl: 'Koffie is niet duur', literal: 'Kopi tidak mahal' },
-      { tokens: ['Dia', 'teman', 'saya'], nl: 'Hij/zij is mijn vriend', literal: 'Dia teman saya' },
-      { tokens: ['Kita', 'pergi', 'ke', 'pasar'], nl: 'Wij gaan naar de markt', literal: 'Kita pergi ke pasar' },
-      { tokens: ['Ibu', 'dan', 'bapak'], nl: 'Moeder en vader', literal: 'Ibu dan bapak' },
-      { tokens: ['Satu', 'kopi', 'tidak', 'pedas'], nl: 'Eén koffie niet pittig', literal: 'Satu kopi tidak pedas' }
+      { indo: 'Besar', nl: 'Groot', pos: 'Bijv. naamwoord', cat: 'Eigenschappen', hint: '"Rumah besar" = groot huis.' },
+      { indo: 'Kecil', nl: 'Klein', pos: 'Bijv. naamwoord', cat: 'Eigenschappen', hint: 'Spreek de "c" uit als "tsj": ketsjiel.' },
+      { indo: 'Bagus', nl: 'Mooi / Goed', pos: 'Bijv. naamwoord', cat: 'Eigenschappen', hint: 'Veelgebruikt compliment: "Bagus!"' },
+      { indo: 'Mahal', nl: 'Duur', pos: 'Bijv. naamwoord', cat: 'Eigenschappen', hint: 'Handig op de markt als iets te duur is.' },
+      { indo: 'Murah', nl: 'Goedkoop', pos: 'Bijv. naamwoord', cat: 'Eigenschappen', hint: 'Het tegenovergestelde van mahal.' },
+      { indo: 'Mau', nl: 'Willen', pos: 'Werkwoord', cat: 'Werkwoorden', hint: '"Saya mau..." = Ik wil...' },
+      { indo: 'Pergi', nl: 'Gaan / Vertrekken', pos: 'Werkwoord', cat: 'Werkwoorden', hint: '"Pergi ke pasar" = naar de markt gaan.' },
+      { indo: 'Belajar', nl: 'Leren / Studeren', pos: 'Werkwoord', cat: 'Werkwoorden', hint: '"Belajar bahasa Indonesia" = Indonesisch leren!' }
     ];
 
     /**
-     * 3. CURRICULUM GENERATOR (100 LEVELS VOOR LONTARA & 100 LEVELS VOOR INDONESISCH)
+     * 2B. INTERACTIEF WOORDENBOEK & POPUP LOGICA
      */
-    const LONTARA_CHAPTERS = [
-      { id: 1, badge: 'Hoofdstuk 1 • Levels 1–10', title: 'De 23 Basisletters (Ina Sure’)', description: 'Leer alle 23 Lontara medeklinkers herkennen.', icon: 'ᨀᨁᨂ', bgClass: 'bg-brand-green', borderClass: 'border-brand-greenDark' },
-      { id: 2, badge: 'Hoofdstuk 2 • Levels 11–20', title: 'Klinkertekens (Anak Sure’)', description: 'Puntjes en haakjes voor -i, -u, -e, -o en -ə.', icon: 'ᨀᨗᨀᨚ', bgClass: 'bg-brand-blue', borderClass: 'border-brand-blueDark' },
-      { id: 3, badge: 'Hoofdstuk 3 • Levels 21–30', title: 'Eerste Buginese Woordjes', description: 'Sleep lettergrepen om huis-, natuur- en familiewoorden te bouwen.', icon: 'ᨅᨚᨒ', bgClass: 'bg-brand-purple', borderClass: 'border-brand-purpleDark' },
-      { id: 4, badge: 'Hoofdstuk 4 • Levels 31–40', title: 'Getallen & Tellen', description: 'Beheers alle Buginese telwoorden in Lontara.', icon: 'ᨔᨛᨉᨗ', bgClass: 'bg-amber-500', borderClass: 'border-amber-600' },
-      { id: 5, badge: 'Hoofdstuk 5 • Levels 41–50', title: 'Groeten & Beleefdheid', description: 'Tabe’, salama’, tarima kasi en alledaagse omgang.', icon: 'ᨈᨅᨙ', bgClass: 'bg-rose-500', borderClass: 'border-rose-600' },
-      { id: 6, badge: 'Hoofdstuk 6 • Levels 51–60', title: 'Natuur, Dieren & Elementen', description: 'Wai, api, batu, tana, bale en manu’ combineren.', icon: 'ᨓᨕᨗ', bgClass: 'bg-emerald-600', borderClass: 'border-emerald-700' },
-      { id: 7, badge: 'Hoofdstuk 7 • Levels 61–70', title: 'Eigenschappen & Tijd', description: 'Groot, klein, goed, dag en nacht in Lontara.', icon: 'ᨆᨉᨙᨌᨛ', bgClass: 'bg-cyan-600', borderClass: 'border-cyan-700' },
-      { id: 8, badge: 'Hoofdstuk 8 • Levels 71–80', title: 'Korte Buginese Zinnen', description: 'Zet volledige woordgroepen in de juiste volgorde.', icon: 'ᨆᨁ', bgClass: 'bg-indigo-600', borderClass: 'border-indigo-700' },
-      { id: 9, badge: 'Hoofdstuk 9 • Levels 81–90', title: 'Gevorderde Woordbouw', description: 'Snelheids- en herkenningstraining met alle tekens.', icon: 'ᨈᨕᨘ', bgClass: 'bg-fuchsia-600', borderClass: 'border-fuchsia-700' },
-      { id: 10, badge: 'Hoofdstuk 10 • Levels 91–100', title: 'Grootmeester van Lontara', description: 'De laatste 10 meesterproeven tot Level 100!', icon: '🏆', bgClass: 'bg-amber-600', borderClass: 'border-amber-700' }
-    ];
+    const EXTRA_DICT_ENTRIES = {
+      // Losse componenten van Indonesische zinnen
+      'apa': { word: 'Apa', lang: 'Indonesisch', pos: 'Vraagwoord', nl: 'Wat', phonetic: 'a-pa', breakdown: 'Vraagwoord om naar zaken te vragen, bijv. "Apa kabar?" (Wat is het nieuws?).' },
+      'kabar': { word: 'Kabar', lang: 'Indonesisch', pos: 'Zelfst. naamwoord', nl: 'Nieuws / Bericht', phonetic: 'ka-bar', breakdown: 'Samen met "apa" vormt dit "Apa kabar?" (Hoe gaat het?).' },
+      'baik': { word: 'Baik', lang: 'Indonesisch', pos: 'Bijv. naamwoord', nl: 'Goed / Prima', phonetic: 'ba-iek', breakdown: 'Wordt gebruikt voor gezondheid ("kabar baik") en karakter ("orang baik").' },
+      'terima': { word: 'Terima', lang: 'Indonesisch', pos: 'Werkwoord', nl: 'Ontvangen', phonetic: 'te-rie-ma', breakdown: 'Onderdeel van "terima kasih" (dankjewel).' },
+      'kasih': { word: 'Kasih', lang: 'Indonesisch', pos: 'Zelfst. naamwoord', nl: 'Liefde / Genegenheid', phonetic: 'ka-sieh', breakdown: 'Onderdeel van "terima kasih" (letterlijk: ontvang liefde).' },
+      'selamat': { word: 'Selamat', lang: 'Indonesisch', pos: 'Begroeting', nl: 'Gegroet / Voorspoed', phonetic: 'se-la-mat', breakdown: 'Staat vóór dagdelen: selamat pagi, selamat siang, selamat malam.' },
+      'pagi': { word: 'Pagi', lang: 'Indonesisch', pos: 'Zelfst. naamwoord', nl: 'Ochtend', phonetic: 'pa-gie', breakdown: '"Selamat pagi" = Goedemorgen.' },
+      'siang': { word: 'Siang', lang: 'Indonesisch', pos: 'Zelfst. naamwoord', nl: 'Middag', phonetic: 'sie-ang', breakdown: '"Selamat siang" = Goedemiddag.' },
+      'malam': { word: 'Malam', lang: 'Indonesisch', pos: 'Zelfst. naamwoord', nl: 'Avond / Nacht', phonetic: 'ma-lam', breakdown: '"Selamat malam" = Goedenavond.' },
+      'hari': { word: 'Hari', lang: 'Indonesisch', pos: 'Zelfst. naamwoord', nl: 'Dag', phonetic: 'ha-rie', breakdown: 'Samen met "ini" (deze) betekent "hari ini" vandaag.' },
+      // Losse Buginese/Lontara woorden in uitdrukkingen
+      'maga': { word: 'maga', script: 'ᨆᨁ', lang: 'Buginees (Lontara)', pos: 'Vraagwoord', nl: 'Hoe / Wat', phonetic: 'ma-ga (ᨆ + ᨁ)', breakdown: 'Onderdeel van "maga kareba" (hoe gaat het?).' },
+      'kareba': { word: 'kareba', script: 'ᨀᨑᨙᨅ', lang: 'Buginees (Lontara)', pos: 'Zelfst. naamwoord', nl: 'Nieuws / Bericht', phonetic: 'ka-re-ba (ᨀ + ᨑᨙ + ᨅ)', breakdown: 'Verwant aan het Indonesische "kabar".' },
+      'ri': { word: 'ri', script: 'ᨑᨗ', lang: 'Buginees (Lontara)', pos: 'Voorzetsel', nl: 'In / Op / Bij', phonetic: 'ri (ᨑ + tetti’ riase’)', breakdown: 'Plaatsbepaling: "ri bola" = in huis.' },
+      'ugi': { word: 'Ugi', script: 'ᨕᨘᨁᨗ', lang: 'Buginees (Lontara)', pos: 'Eigennaam', nl: 'Buginees', phonetic: 'oe-gie (ᨕᨘ + ᨁᨗ)', breakdown: '"Tau Ugi" betekent Buginees mens / het Buginese volk.' }
+    };
 
-    const INDONESIAN_CHAPTERS = [
-      { id: 1, badge: 'Hoofdstuk 1 • Levels 1–10', title: 'Eerste Groeten & Beleefdheid', description: 'Halo, apa kabar, terima kasih en selamat pagi.', icon: '👋', bgClass: 'bg-brand-blue', borderClass: 'border-brand-blueDark' },
-      { id: 2, badge: 'Hoofdstuk 2 • Levels 11–20', title: 'Basiswoordjes & Personen', description: 'Ja, nee, ik, jij, wij, dit en dat in het Indonesisch.', icon: '🗣️', bgClass: 'bg-brand-green', borderClass: 'border-brand-greenDark' },
-      { id: 3, badge: 'Hoofdstuk 3 • Levels 21–30', title: 'Getallen 1 t/m 10', description: 'Leer tellen van satu tot en met sepuluh.', icon: '🔢', bgClass: 'bg-brand-purple', borderClass: 'border-brand-purpleDark' },
-      { id: 4, badge: 'Hoofdstuk 4 • Levels 31–40', title: 'Eten & Drinken (Makanan)', description: 'Nasi, air, kopi, teh, enak en pedas.', icon: '🍜', bgClass: 'bg-amber-500', borderClass: 'border-amber-600' },
-      { id: 5, badge: 'Hoofdstuk 5 • Levels 41–50', title: 'Familie & Mensen', description: 'Ibu, bapak, anak, teman en orang.', icon: '👨‍👩‍👧', bgClass: 'bg-rose-500', borderClass: 'border-rose-600' },
-      { id: 6, badge: 'Hoofdstuk 6 • Levels 51–60', title: 'Reizen, Markt & Strand', description: 'Rumah, jalan, pasar en pantai.', icon: '🏝️', bgClass: 'bg-emerald-600', borderClass: 'border-emerald-700' },
-      { id: 7, badge: 'Hoofdstuk 7 • Levels 61–70', title: 'Tijd & Dagelijks Ritme', description: 'Hari ini, besok en sekarang.', icon: '⏰', bgClass: 'bg-cyan-600', borderClass: 'border-cyan-700' },
-      { id: 8, badge: 'Hoofdstuk 8 • Levels 71–80', title: 'Eigenschappen & Winkelen', description: 'Besar, kecil, bagus, mahal en murah.', icon: '🛍️', bgClass: 'bg-indigo-600', borderClass: 'border-indigo-700' },
-      { id: 9, badge: 'Hoofdstuk 9 • Levels 81–90', title: 'Zinnen Bouwen (Slepen)', description: 'Sleep Indonesische woorden tot complete zinnen.', icon: '🧩', bgClass: 'bg-fuchsia-600', borderClass: 'border-fuchsia-700' },
-      { id: 10, badge: 'Hoofdstuk 10 • Levels 91–100', title: 'Meester Bahasa Indonesia', description: 'De laatste 10 uitdagingen richting Level 100!', icon: '🏆', bgClass: 'bg-amber-600', borderClass: 'border-amber-700' }
-    ];
+    function normalizeLookupKey(raw) {
+      return String(raw || '')
+        .toLowerCase()
+        .replace(/[?!.,'’"():;]/g, '')
+        .trim();
+    }
 
-    function pickDistractors(pool, correctVal, count) {
-      const filtered = pool.filter(x => x !== correctVal);
-      const res = [];
-      let step = 0;
-      while (res.length < count && filtered.length > 0) {
-        const candidate = filtered[(step * 7 + res.length * 3) % filtered.length];
-        if (!res.includes(candidate)) res.push(candidate);
-        step++;
-        if (step > 50) break;
+    function lookupWordEntry(rawWord, hintMode = 'full') {
+      const cleaned = String(rawWord || '').trim();
+      const key = normalizeLookupKey(cleaned);
+      if (!key) return null;
+
+      // 1. Zoek eerst in Indonesische vocabulaire
+      const indoMatch = INDONESIAN_VOCAB.find(v => normalizeLookupKey(v.indo) === key);
+      if (indoMatch) {
+        return {
+          word: indoMatch.indo,
+          lang: 'Indonesisch',
+          pos: indoMatch.pos || indoMatch.cat,
+          nl: hintMode === 'no_answer' ? 'Zie tip hieronder (probeer zelf te vertalen!)' : indoMatch.nl,
+          phonetic: `Uitspraak: "${indoMatch.indo.toLowerCase()}"`,
+          breakdown: indoMatch.hint
+        };
       }
+
+      // 2. Zoek in Buginese/Lontara woorden (op Latijnse naam of op Lontara schrift)
+      const lonWordMatch = LONTARA_WORDS_DB.find(
+        w => normalizeLookupKey(w.latin) === key || w.lontara === cleaned
+      );
+      if (lonWordMatch) {
+        return {
+          word: lonWordMatch.latin,
+          script: lonWordMatch.lontara,
+          lang: 'Buginees (Lontara)',
+          pos: 'Buginees woord',
+          nl: hintMode === 'no_answer' ? 'Ontcijfer eerst de tekens met de tip hieronder!' : lonWordMatch.meaning,
+          phonetic: `Uitspraak: ${lonWordMatch.latin}`,
+          breakdown: `Lettergrepen: ${lonWordMatch.tokens.join(' + ')}`
+        };
+      }
+
+      // 3. Zoek in extra losse woorden (voor zinsdelen zoals "apa", "kabar", "maga", "ri")
+      if (EXTRA_DICT_ENTRIES[key]) {
+        const entry = { ...EXTRA_DICT_ENTRIES[key] };
+        if (hintMode === 'no_answer') {
+          entry.nl = 'Probeer eerst zelf de betekenis af te leiden!';
+        }
+        return entry;
+      }
+
+      // 4. Zoek op los Lontara teken (basisletter of met klinkerteken)
+      if (/[\u1A00-\u1A1F]/.test(cleaned)) {
+        const baseChar = cleaned[0];
+        const diacritic = cleaned.slice(1);
+        const alpha = ALPHABET_DATA.find(a => a.char === baseChar);
+        if (alpha) {
+          const vowelMap = {
+            '': { v: 'a', name: 'geen klinkerteken (standaard -a)' },
+            '\u1A17': { v: 'i', name: 'tetti’ riase’ (punt boven = -i)' },
+            '\u1A18': { v: 'u', name: 'tetti’ riawa (punt onder = -u)' },
+            '\u1A19': { v: 'e', name: 'kecce’ riolo (haakje links = -e)' },
+            '\u1A1A': { v: 'o', name: 'kecce’ rimunri (haakje rechts = -o)' },
+            '\u1A1B': { v: 'ə', name: 'anca’ (dakje boven = -ə)' }
+          };
+          const vInfo = vowelMap[diacritic] || { v: 'a', name: 'klinkerteken' };
+          const syllable = alpha.stem + vInfo.v;
+          return {
+            word: syllable,
+            script: cleaned,
+            lang: 'Lontara Teken',
+            pos: alpha.group,
+            nl: hintMode === 'no_answer' ? `Basisletter "${alpha.latin}" + ${vInfo.name}` : `Lettergreep "${syllable}"`,
+            phonetic: `Basis: ${alpha.char} (${alpha.latin})`,
+            breakdown: `${alpha.hint}. Klinker: ${vInfo.name}.`
+          };
+        }
+      }
+
+      return null;
+    }
+
+    function openWordPopup(rawWord, hintMode = 'full') {
+      const entry = lookupWordEntry(rawWord, hintMode);
+      if (!entry) return;
+
+      playSound('tap');
+      document.getElementById('wp-lang-badge').textContent = entry.lang;
+      document.getElementById('wp-pos-badge').textContent = entry.pos;
+
+      const scriptEl = document.getElementById('wp-script');
+      if (entry.script) {
+        scriptEl.textContent = entry.script;
+        scriptEl.classList.remove('hidden');
+      } else {
+        scriptEl.classList.add('hidden');
+      }
+
+      document.getElementById('wp-word').textContent = entry.word;
+      document.getElementById('wp-phonetic').textContent = entry.phonetic || '';
+      document.getElementById('wp-translation').textContent = entry.nl;
+      document.getElementById('wp-breakdown').textContent = entry.breakdown || '';
+
+      document.getElementById('word-popup-overlay').classList.remove('hidden');
+    }
+
+    function closeWordPopup(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('word-popup-overlay').classList.add('hidden');
+    }
+
+    // Maakt woorden in een tekst automatisch klikbaar als ze in het woordenboek staan
+    function linkifyWords(text, hintMode = 'full') {
+      if (!text) return '';
+      // Splits op spaties maar behoud leestekens netjes zichtbaar
+      return String(text).split(/(\s+)/).map(part => {
+        if (/^\s+$/.test(part)) return part;
+        const entry = lookupWordEntry(part, hintMode);
+        if (!entry) return part;
+        const safeArg = part.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<span role="button" tabindex="0" onclick="event.stopPropagation(); openWordPopup('${safeArg}', '${hintMode}')" class="dict-word" title="Tik voor vertaling & uitleg">${part}</span>`;
+      }).join('');
+    }
       return res;
     }
 
@@ -1391,9 +1535,12 @@
       if (!grid) return;
 
       grid.innerHTML = INDONESIAN_VOCAB.map(item => `
-        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 flex items-start justify-between gap-2">
+        <div onclick="openWordPopup('${item.indo.replace(/'/g, "\\'")}', 'full')" class="cursor-pointer bg-slate-50 hover:bg-brand-blueLight/40 border-2 border-slate-200 hover:border-brand-blue/50 rounded-2xl p-3.5 flex items-start justify-between gap-2 transition">
           <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-blueDark bg-brand-blueLight px-2 py-0.5 rounded-md">${item.cat}</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-blueDark bg-brand-blueLight px-2 py-0.5 rounded-md">${item.cat}</span>
+              <span class="text-[10px] font-bold text-slate-400">📖 Tik voor kaart</span>
+            </div>
             <div class="font-extrabold text-base text-slate-800 mt-1">${item.indo}</div>
             <div class="text-xs text-slate-500 mt-0.5">${item.hint}</div>
           </div>
@@ -1478,23 +1625,26 @@
 
         container.innerHTML = `
           <div class="animate-pop space-y-5">
-            <div class="inline-flex items-center gap-2 bg-brand-purple/15 text-brand-purpleDark font-extrabold text-xs uppercase tracking-wider px-3 py-1.5 rounded-xl">
-              ✨ Nieuw in ${isLontara ? 'Lontara' : 'Indonesisch'}
+            <div class="flex items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-2 bg-brand-purple/15 text-brand-purpleDark font-extrabold text-xs uppercase tracking-wider px-3 py-1.5 rounded-xl">
+                ✨ Nieuw in ${isLontara ? 'Lontara' : 'Indonesisch'}
+              </div>
+              <span class="text-[11px] font-bold text-slate-400">📖 Tik op onderstreepte woorden voor uitleg</span>
             </div>
 
             <div class="bg-white border-2 border-slate-200 rounded-3xl p-6 sm:p-8 text-center shadow-sm">
-              <div class="${isLontara ? 'font-lontara text-7xl sm:text-8xl' : 'text-4xl sm:text-5xl font-black'} text-slate-800 my-4 select-all">${ex.char}</div>
+              <div class="${isLontara ? 'font-lontara text-7xl sm:text-8xl' : 'text-4xl sm:text-5xl font-black'} text-slate-800 my-4 select-all">${linkifyWords(ex.char, 'full')}</div>
               <div class="inline-block bg-brand-blueLight text-brand-blueDark font-black text-2xl px-5 py-1.5 rounded-2xl mb-2">
-                ${ex.latin}
+                ${linkifyWords(ex.latin, 'full')}
               </div>
-              <p class="text-slate-700 font-bold text-base mt-2">${ex.meaning}</p>
+              <p class="text-slate-700 font-bold text-base mt-2">${linkifyWords(ex.meaning, 'full')}</p>
             </div>
 
             <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex items-start gap-3">
               <span class="text-2xl">💡</span>
               <div>
                 <div class="font-extrabold text-xs uppercase tracking-wider text-amber-800">Uitleg & Geheugensteuntje</div>
-                <p class="text-sm text-amber-900/90 mt-0.5 leading-relaxed">${ex.hint}</p>
+                <p class="text-sm text-amber-900/90 mt-0.5 leading-relaxed">${linkifyWords(ex.hint, 'full')}</p>
               </div>
             </div>
           </div>
@@ -1511,13 +1661,19 @@
           ? 'font-lontara text-4xl sm:text-5xl text-slate-800'
           : 'text-lg sm:text-xl font-extrabold text-slate-800';
 
+        // Bij een enkele woord-vertaalvraag geven we alleen een hint (geen direct antwoord)
+        const targetHintMode = isCharPrompt ? 'no_answer' : 'full';
+
         container.innerHTML = `
           <div class="animate-pop space-y-6">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">${ex.prompt}</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">${linkifyWords(ex.prompt, targetHintMode)}</h2>
+              <span class="text-[11px] font-bold text-brand-blueDark bg-brand-blueLight/70 px-2.5 py-1 rounded-lg">📖 Tik op een woord voor hulp</span>
+            </div>
 
             <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-6 text-center">
               <div class="${targetClass}">
-                ${ex.target}
+                ${linkifyWords(ex.target, targetHintMode)}
               </div>
             </div>
 
@@ -1551,10 +1707,13 @@
         container.innerHTML = `
           <div class="animate-pop space-y-5">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-blueDark bg-brand-blueLight px-2.5 py-1 rounded-lg">
-                Slepen of tikken
-              </span>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-2">${ex.prompt}</h2>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-blueDark bg-brand-blueLight px-2.5 py-1 rounded-lg">
+                  Slepen of tikken
+                </span>
+                <span class="text-[11px] font-bold text-slate-500">📖 Tik op <span class="text-brand-blueDark font-extrabold">?</span> op een tegel voor vertaling</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-2">${linkifyWords(ex.prompt, 'full')}</h2>
             </div>
 
             <!-- Doelwoord / Doelzin kaart -->
@@ -1566,7 +1725,7 @@
               ${isLontara ? `
                 <div class="text-right">
                   <div class="text-xs font-bold uppercase text-slate-400">Uitspraak</div>
-                  <div class="text-lg sm:text-xl font-black text-brand-blueDark">${ex.latin}</div>
+                  <div class="text-lg sm:text-xl font-black text-brand-blueDark">${linkifyWords(ex.latin, 'full')}</div>
                 </div>
               ` : ''}
             </div>
@@ -1627,16 +1786,30 @@
       if (session.answerSlots.length === 0) {
         dropZone.innerHTML = `<span id="drop-placeholder" class="text-sm text-slate-400 font-medium mx-auto pointer-events-none">Sleep tegels hierheen of tik erop...</span>`;
       } else {
-        dropZone.innerHTML = session.answerSlots.map(slot => `
-          <button
-            type="button"
-            onclick="removeTokenFromAnswer('${slot.id}')"
-            class="duo-btn px-4 py-3 rounded-2xl bg-white border-2 border-b-4 border-brand-blue text-slate-800 shadow-2xs flex items-center justify-center min-w-[64px] min-h-[60px]"
-            title="Tik om terug te zetten"
-          >
-            <span class="${tileTextClass} pointer-events-none">${slot.text}</span>
-          </button>
-        `).join('');
+        dropZone.innerHTML = session.answerSlots.map(slot => {
+          const safeText = slot.text.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          const hasDict = Boolean(lookupWordEntry(slot.text, 'full'));
+          return `
+          <div class="relative inline-flex items-center">
+            <button
+              type="button"
+              onclick="removeTokenFromAnswer('${slot.id}')"
+              class="duo-btn px-4 py-3 rounded-2xl bg-white border-2 border-b-4 border-brand-blue text-slate-800 shadow-2xs flex items-center justify-center min-w-[64px] min-h-[60px]"
+              title="Tik om terug te zetten"
+            >
+              <span class="${tileTextClass} pointer-events-none">${slot.text}</span>
+            </button>
+            ${hasDict ? `
+              <button
+                type="button"
+                onclick="event.stopPropagation(); openWordPopup('${safeText}', 'full')"
+                class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-brand-blue text-white text-[11px] font-black shadow-sm flex items-center justify-center hover:bg-brand-blueDark"
+                title="Betekenis bekijken"
+              >?</button>
+            ` : ''}
+          </div>
+        `;
+        }).join('');
       }
 
       bankZone.innerHTML = session.bankSlots.map(slot => {
@@ -1647,13 +1820,26 @@
             </div>
           `;
         }
+        const safeText = slot.text.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const hasDict = Boolean(lookupWordEntry(slot.text, 'full'));
         return `
-          <div
-            data-token-id="${slot.id}"
-            data-token-text="${slot.text}"
-            class="draggable-tile duo-btn cursor-grab active:cursor-grabbing px-4 py-3 rounded-2xl bg-white border-2 border-b-4 border-slate-300 hover:border-brand-blue text-slate-800 shadow-sm flex items-center justify-center min-w-[64px] min-h-[60px] touch-none"
-          >
-            <span class="${tileTextClass} pointer-events-none">${slot.text}</span>
+          <div class="relative inline-flex items-center">
+            <div
+              data-token-id="${slot.id}"
+              data-token-text="${slot.text}"
+              class="draggable-tile duo-btn cursor-grab active:cursor-grabbing px-4 py-3 rounded-2xl bg-white border-2 border-b-4 border-slate-300 hover:border-brand-blue text-slate-800 shadow-sm flex items-center justify-center min-w-[64px] min-h-[60px] touch-none"
+            >
+              <span class="${tileTextClass} pointer-events-none">${slot.text}</span>
+            </div>
+            ${hasDict ? `
+              <button
+                type="button"
+                onpointerdown="event.stopPropagation()"
+                onclick="event.stopPropagation(); openWordPopup('${safeText}', 'full')"
+                class="absolute -top-2 -right-2 z-10 w-6 h-6 rounded-full bg-brand-blueLight border border-brand-blue text-brand-blueDark text-[11px] font-black shadow-2xs flex items-center justify-center hover:bg-brand-blue hover:text-white transition"
+                title="Betekenis bekijken"
+              >?</button>
+            ` : ''}
           </div>
         `;
       }).join('');
