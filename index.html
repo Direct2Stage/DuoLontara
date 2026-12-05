@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nusantara Leren — Lontara & Indonesisch (200 Levels)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter voor UI & Noto Sans Buginese voor haarscherpe Lontara-tekens (U+1A00 - U+1A1F) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Buginese&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            lontara: ['"Noto Sans Buginese"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              green: '#58cc02',
+              greenDark: '#46a302',
+              greenLight: '#d7ffb8',
+              blue: '#1cb0f6',
+              blueDark: '#1899d6',
+              blueLight: '#ddf4ff',
+              red: '#ff4b4b',
+              redDark: '#ea2b2b',
+              redLight: '#ffdfe0',
+              gold: '#ffc800',
+              goldDark: '#e5a500',
+              purple: '#ce82ff',
+              purpleDark: '#a55eea',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Algemene touch-optimalisaties voor telefoon en tablet */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7f9fa;
+      color: #3c3c3c;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    .font-lontara {
+      font-family: 'Noto Sans Buginese', sans-serif;
+      line-height: 1.5;
+    }
+
+    /* Duolingo-stijl 3D knoppen */
+    .duo-btn {
+      transition: transform 0.08s ease, filter 0.12s ease, box-shadow 0.08s ease;
+      user-select: none;
+    }
+    .duo-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 1px !important;
+      margin-top: 3px;
+    }
+
+    /* Animaties */
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.8s ease-in-out infinite;
+    }
+
+    /* Custom Dragging Ghost voor Touch & Mouse */
+    .drag-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(1.12);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0.95;
+    }
+
+    .drop-zone-active {
+      background-color: #ddf4ff !important;
+      border-color: #1cb0f6 !important;
+    }
+
+    /* Verberg scrollbar in horizontale tabellen op mobiel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col select-none">
+
+  <!-- ==================== WELKOMST / TAALKEUZE & HERVAT SCHERM ==================== -->
+  <div id="start-screen" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-xl rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-slate-200 animate-pop my-auto">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2 bg-brand-green/15 text-brand-greenDark font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+          🌏 Nusantara Taalplatform • 200 Levels
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-800">Kies je taal & avontuur</h1>
+        <p class="text-slate-500 text-sm mt-1">
+          Ga direct verder waar je gebleven bent, wissel van taal of begin opnieuw.
+        </p>
+      </div>
+
+      <!-- Taalkaarten: Lontara & Indonesisch -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <!-- Kaart 1: Lontara -->
+        <div class="border-2 border-slate-200 hover:border-brand-green rounded-3xl p-4 bg-slate-50/70 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-12 h-12 rounded-2xl bg-brand-green text-white font-lontara text-2xl font-bold flex items-center justify-center shadow-xs">ᨒᨚ</span>
+              <span class="text-xs font-extrabold bg-brand-greenLight text-brand-greenDark px-2.5 py-1 rounded-xl">100 Levels</span>
+            </div>
+            <h2 class="text-lg font-extrabold text-slate-800">Lontara (Buginees)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Alle 23 Ina Sure’, Anak Sure’ klinkers & Buginese woordbouw.</p>
+
+            <div class="mt-3 bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-500">Voortgang:</span>
+              <span id="start-lontara-status" class="font-extrabold text-brand-blueDark">Level 1 • 0 XP</span>
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-2">
+            <button onclick="selectCourse('lontara', false)" id="btn-continue-lontara" class="duo-btn w-full py-2.5 px-4 rounded-xl bg-brand-green text-white font-extrabold text-xs uppercase tracking-wider border-b-4 border-brand-greenDark">
+              Start Lontara
+            </button>
+            <button onclick="requestCourseReset('lontara')" id="btn-reset-lontara" class="hidden w-full py-1.5 px-3 rounded-xl bg-white hover:bg-rose-50 text-slate-500 hover:text-brand-red font-bold text-[11px] border border-slate-200">
+              Opnieuw beginnen (Level 1)
+            </button>
+          </div>
+        </div>
+
+        <!-- Kaart 2: Indonesisch -->
+        <div class="border-2 border-slate-200 hover:border-brand-blue rounded-3xl p-4 bg-slate-50/70 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-12 h-12 rounded-2xl bg-brand-blue text-white text-2xl font-black flex items-center justify-center shadow-xs">🇮🇩</span>
+              <span class="text-xs font-extrabold bg-brand-blueLight text-brand-blueDark px-2.5 py-1 rounded-xl">100 Levels</span>
+            </div>
+            <h2 class="text-lg font-extrabold text-slate-800">Indonesisch</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Bahasa Indonesia: groeten, getallen, eten, reizen & zinnen.</p>
+
+            <div class="mt-3 bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-500">Voortgang:</span>
+              <span id="start-indo-status" class="font-extrabold text-brand-blueDark">Level 1 • 0 XP</span>
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-2">
+            <button onclick="selectCourse('indonesian', false)" id="btn-continue-indo" class="duo-btn w-full py-2.5 px-4 rounded-xl bg-brand-blue text-white font-extrabold text-xs uppercase tracking-wider border-b-4 border-brand-blueDark">
+              Start Indonesisch
+            </button>
+            <button onclick="requestCourseReset('indonesian')" id="btn-reset-indo" class="hidden w-full py-1.5 px-3 rounded-xl bg-white hover:bg-rose-50 text-slate-500 hover:text-brand-red font-bold text-[11px] border border-slate-200">
+              Opnieuw beginnen (Level 1)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bevestigingsbalk voor reset van één taal -->
+      <div id="start-confirm-reset" class="hidden bg-brand-redLight/80 border-2 border-brand-red/40 rounded-2xl p-4 text-center space-y-2.5">
+        <p id="start-confirm-text" class="text-xs sm:text-sm font-bold text-brand-redDark">
+          Weet je zeker dat je opnieuw wilt beginnen?
+        </p>
+        <div class="flex justify-center gap-2.5">
+          <button onclick="cancelCourseReset()" class="duo-btn px-4 py-2 rounded-xl bg-white text-slate-700 font-bold text-xs border-2 border-b-4 border-slate-200">
+            Annuleren
+          </button>
+          <button onclick="confirmCourseReset()" class="duo-btn px-4 py-2 rounded-xl bg-brand-red text-white font-extrabold text-xs border-b-4 border-brand-redDark">
+            Ja, wis voortgang & start bij Level 1
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HOOFDSCHERM (LEERPAD & SPIEKBRIEFJE) ==================== -->
+  <div id="home-view" class="flex-1 flex flex-col max-w-3xl w-full mx-auto">
+    <!-- Top Navigatiebalk -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-slate-200 px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Logo / Huidige Taal + Wisselknop -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openStartScreen()" id="header-course-badge" class="w-10 h-10 rounded-xl bg-brand-green flex items-center justify-center text-white font-lontara text-2xl font-bold shadow-sm hover:brightness-105 transition" title="Wissel van taal">
+            ᨒ
+          </button>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 id="header-course-title" class="font-extrabold text-slate-800 text-base sm:text-lg leading-tight">Lontara Leren</h1>
+              <button onclick="openStartScreen()" class="text-[11px] font-extrabold text-brand-blueDark bg-brand-blueLight hover:bg-brand-blue/20 px-2 py-0.5 rounded-lg transition">
+                Wissel taal
+              </button>
+            </div>
+            <p id="header-course-subtitle" class="text-[11px] font-semibold text-slate-400">100 Levels • Klik op een slotje om over te slaan</p>
+          </div>
+        </div>
+
+        <!-- Statistieken + Geluid + Startscherm-knop -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Streak -->
+          <div class="flex items-center gap-1 bg-orange-50 border border-orange-200 px-2 py-1.5 rounded-xl" title="Dagelijkse reeks">
+            <span class="text-sm sm:text-base">🔥</span>
+            <span id="stat-streak" class="font-extrabold text-xs sm:text-sm text-orange-600">1</span>
+          </div>
+
+          <!-- XP -->
+          <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 px-2 py-1.5 rounded-xl" title="Ervaringspunten">
+            <span class="text-sm sm:text-base">⚡</span>
+            <span id="stat-xp" class="font-extrabold text-xs sm:text-sm text-brand-goldDark">0</span>
+          </div>
+
+          <!-- Mute Toggle -->
+          <button onclick="toggleMute()" id="mute-btn" class="p-2 rounded-xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-600" title="Geluid aan/uit">
+            <span id="mute-icon">🔊</span>
+          </button>
+
+          <!-- Taalkeuze / Reset menu knop -->
+          <button onclick="openStartScreen()" class="p-2 rounded-xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold" title="Taalkeuze & Voortgang">
+            🏠
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabbladen: Leerpad vs Spiekbriefje -->
+      <div class="grid grid-cols-2 gap-2 mt-3 pt-2 border-t border-slate-100">
+        <button onclick="switchTab('path')" id="tab-path" class="py-2 px-3 rounded-xl font-extrabold text-sm transition bg-brand-blueLight text-brand-blueDark border-2 border-brand-blue/30">
+          🗺️ Leerpad (100 Levels)
+        </button>
+        <button onclick="switchTab('chart')" id="tab-chart" class="py-2 px-3 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200/70">
+          📜 Spiekbriefje & Overzicht
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: LEERPAD (100 LEVELS) -->
+    <main id="content-path" class="flex-1 px-4 py-6 pb-24 space-y-6">
+      <!-- Snel-navigatie naar hoofdstukken 1 t/m 10 -->
+      <div class="bg-white rounded-2xl p-3 border-2 border-slate-200 shadow-2xs">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Spring naar hoofdstuk:</span>
+          <span id="path-progress-summary" class="text-xs font-extrabold text-brand-greenDark">Level 1 / 100</span>
+        </div>
+        <div id="chapter-quick-nav" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Hoofdstukken & Levels worden dynamisch gerenderd -->
+      <div id="chapters-container" class="space-y-10"></div>
+    </main>
+
+    <!-- TAB 2: SPIEKBRIEFJE / ALFABET & WOORDEN OVERZICHT -->
+    <main id="content-chart" class="hidden flex-1 px-4 py-6 pb-24 space-y-6">
+      <!-- Lontara Spiekbriefje -->
+      <div id="lontara-chart-section" class="space-y-6">
+        <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm">
+          <h2 class="text-xl font-extrabold text-slate-800">Het Complete Lontara-schrift (Ina Sure’ & Anak Sure’)</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Hieronder vind je <strong>alle 23 officiële Lontara-basisletters (Ina Sure’)</strong> plus alle <strong>5 diakritische klinkertekens (Anak Sure’)</strong> en de <strong>Pallawa-leestekens</strong>. Elke basisletter bevat standaard de klinker <strong>'a'</strong>.
+          </p>
+
+          <!-- Overzicht van de 5 Anak Sure' klinkertekens + Pallawa -->
+          <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+              <div class="font-lontara text-3xl text-brand-blueDark">ᨀᨗ</div>
+              <div class="font-extrabold text-xs text-slate-800 mt-1">Tetti’ riase’ (-i)</div>
+              <div class="text-[11px] text-slate-500">Puntje boven de letter</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+              <div class="font-lontara text-3xl text-brand-blueDark">ᨀᨘ</div>
+              <div class="font-extrabold text-xs text-slate-800 mt-1">Tetti’ riawa (-u)</div>
+              <div class="text-[11px] text-slate-500">Puntje onder de letter</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+              <div class="font-lontara text-3xl text-brand-blueDark">ᨀᨙ</div>
+              <div class="font-extrabold text-xs text-slate-800 mt-1">Kecce’ riolo (-e)</div>
+              <div class="text-[11px] text-slate-500">Haakje links vóór de letter</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+              <div class="font-lontara text-3xl text-brand-blueDark">ᨀᨚ</div>
+              <div class="font-extrabold text-xs text-slate-800 mt-1">Kecce’ rimunri (-o)</div>
+              <div class="text-[11px] text-slate-500">Haakje rechts achter de letter</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+              <div class="font-lontara text-3xl text-brand-blueDark">ᨀᨛ</div>
+              <div class="font-extrabold text-xs text-slate-800 mt-1">Anca’ (-ə)</div>
+              <div class="text-[11px] text-slate-500">Dakje boven (stomme e)</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+              <div class="font-lontara text-3xl text-brand-purpleDark">᨞ / ᨟</div>
+              <div class="font-extrabold text-xs text-slate-800 mt-1">Pallawa (komma / punt)</div>
+              <div class="text-[11px] text-slate-500">Leestekens om zinnen te scheiden</div>
+            </div>
+          </div>
+
+          <!-- Interactieve Klinker-tester voor ALLE 23 letters -->
+          <div class="mt-5 bg-brand-blueLight/60 border-2 border-brand-blue/30 rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-extrabold text-brand-blueDark text-sm uppercase tracking-wide">
+                Interactieve Klinker-tester (Alle 23 letters)
+              </h3>
+              <select id="vowel-tester-select" onchange="updateVowelTester()" class="bg-white border-2 border-brand-blue/40 rounded-xl px-3 py-1.5 text-xs font-extrabold text-slate-700 focus:outline-none">
+              </select>
+            </div>
+
+            <div id="vowel-tester-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center"></div>
+          </div>
+        </div>
+
+        <!-- Volledig raster van alle 23 Lontara medeklinkers -->
+        <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-extrabold text-slate-800">Alle 23 Basisletters (Ina Sure’)</h3>
+            <span class="text-xs font-extrabold bg-brand-greenLight text-brand-greenDark px-2.5 py-1 rounded-xl">23 / 23 Compleet</span>
+          </div>
+          <div id="alphabet-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Indonesisch Spiekbriefje -->
+      <div id="indonesian-chart-section" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm">
+          <h2 class="text-xl font-extrabold text-slate-800">Indonesisch Spiekbriefje (Bahasa Indonesia)</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Handige basisregels en kernwoorden uit de 100 levels Indonesisch. Indonesisch heeft geen werkwoordvervoegingen voor tijd en gebruikt hetzelfde alfabet als het Nederlands!
+          </p>
+          <div id="indonesian-vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: LES OVERSLAAN (JUMP HERE) ==================== -->
+  <div id="skip-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border-2 border-slate-200 animate-pop text-center">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-brand-blueLight text-brand-blueDark text-3xl flex items-center justify-center font-black">
+        ⏩
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-800 mb-1">Les overslaan?</h3>
+      <p id="skip-modal-text" class="text-sm text-slate-600 mb-5">
+        Wil je direct doorgaan naar Level 10 en alle voorgaande levels ontgrendelen?
+      </p>
+      <div class="flex gap-2.5">
+        <button onclick="closeSkipModal()" class="duo-btn flex-1 py-3 px-4 rounded-2xl bg-white text-slate-700 font-bold text-sm border-2 border-b-4 border-slate-200">
+          Annuleren
+        </button>
+        <button onclick="confirmSkipToLevel()" class="duo-btn flex-1 py-3 px-4 rounded-2xl bg-brand-blue text-white font-extrabold text-sm border-b-4 border-brand-blueDark">
+          Ja, sla over!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACTIEVE LES WEERGAVE ==================== -->
+  <div id="lesson-view" class="hidden fixed inset-0 z-40 bg-white flex flex-col">
+    <!-- Topbalk Les -->
+    <div class="max-w-3xl w-full mx-auto px-4 pt-4 pb-2 flex items-center gap-3">
+      <button onclick="confirmExitLesson()" class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 font-extrabold text-xl" title="Les verlaten">
+        ✕
+      </button>
+
+      <!-- Voortgangsbalk -->
+      <div class="flex-1 h-4 bg-slate-200 rounded-full overflow-hidden p-0.5">
+        <div id="lesson-progress-bar" class="h-full bg-brand-green rounded-full transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <!-- Hartjes (Levens) -->
+      <div class="flex items-center gap-1 bg-rose-50 px-3 py-1.5 rounded-xl border border-rose-200">
+        <span class="text-lg">❤️</span>
+        <span id="lesson-hearts" class="font-extrabold text-brand-red text-base">5</span>
+      </div>
+    </div>
+
+    <!-- Bevestigingsbalk als gebruiker les wil verlaten -->
+    <div id="exit-lesson-banner" class="hidden max-w-3xl w-full mx-auto px-4">
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-bold text-amber-900">Weet je zeker dat je wilt stoppen? Je voortgang in deze les gaat verloren.</span>
+        <div class="flex gap-2">
+          <button onclick="cancelExitLesson()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700">Verder leren</button>
+          <button onclick="exitLesson()" class="px-3 py-1.5 rounded-xl bg-brand-red text-white text-xs font-extrabold">Stoppen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oefening Container -->
+    <div id="exercise-container" class="flex-1 overflow-y-auto max-w-2xl w-full mx-auto px-4 py-4 flex flex-col justify-center">
+      <!-- Dynamische oefening wordt hier gerenderd -->
+    </div>
+
+    <!-- Onderste Controleer / Feedback Balk -->
+    <div id="bottom-action-bar" class="border-t-2 border-slate-200 bg-white px-4 py-4 sm:py-5 transition-colors duration-200">
+      <div class="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Feedback tekst (verborgen voor controle) -->
+        <div id="feedback-message" class="hidden w-full sm:w-auto flex items-start gap-3">
+          <div id="feedback-icon" class="w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold shrink-0"></div>
+          <div>
+            <div id="feedback-title" class="font-extrabold text-lg"></div>
+            <div id="feedback-detail" class="text-sm font-medium"></div>
+          </div>
+        </div>
+
+        <!-- Actieknop -->
+        <button id="primary-action-btn" onclick="handlePrimaryAction()" disabled class="duo-btn w-full sm:w-auto sm:min-w-[180px] sm:ml-auto py-3.5 px-6 rounded-2xl font-extrabold text-base uppercase tracking-wider border-b-4 transition disabled:opacity-40 disabled:cursor-not-allowed bg-brand-green text-white border-brand-greenDark">
+          Controleer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LES VOLTOOID / GAME OVER SCHERM ==================== -->
+  <div id="result-view" class="hidden fixed inset-0 z-50 bg-white flex flex-col items-center justify-center p-6 text-center">
+    <div class="max-w-md w-full animate-pop">
+      <div id="result-emoji" class="text-6xl mb-4 animate-float">🎉</div>
+      <h2 id="result-title" class="text-3xl font-black text-slate-800 mb-2">Les voltooid!</h2>
+      <p id="result-subtitle" class="text-slate-600 text-base mb-6">Geweldig gedaan! Je beheerst weer een nieuw onderdeel.</p>
+
+      <div class="grid grid-cols-2 gap-3 mb-8">
+        <div class="bg-amber-50 border-2 border-brand-gold rounded-2xl p-4">
+          <div class="text-xs font-extrabold uppercase text-brand-goldDark">Verdiende XP</div>
+          <div id="result-xp" class="text-2xl font-black text-amber-600 mt-1">+20 XP</div>
+        </div>
+        <div class="bg-brand-greenLight/50 border-2 border-brand-green rounded-2xl p-4">
+          <div class="text-xs font-extrabold uppercase text-brand-greenDark">Nauwkeurigheid</div>
+          <div id="result-accuracy" class="text-2xl font-black text-brand-greenDark mt-1">100%</div>
+        </div>
+      </div>
+
+      <button onclick="finishLessonAndReturnHome()" class="duo-btn w-full py-4 px-6 rounded-2xl bg-brand-green text-white font-extrabold text-base uppercase tracking-wider border-b-4 border-brand-greenDark shadow-md">
+        Doorgaan naar leerpad
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATIELOGICA ==================== -->
+  <script>
+    /**
+     * 1. VOLLEDIGE LONTARA DATA (ALLE 23 INA SURE' + KLINKERS + WOORDEN)
+     */
+    const ALPHABET_DATA = [
+      { char: 'ᨀ', stem: 'k', latin: 'ka', group: 'Keelklank', hint: 'Twee puntige bergtoppen naast elkaar' },
+      { char: 'ᨁ', stem: 'g', latin: 'ga', group: 'Keelklank', hint: 'Een schuine hoek naar rechts, als een pijl' },
+      { char: 'ᨂ', stem: 'ng', latin: 'nga', group: 'Keelklank', hint: 'Een vloeiende golf met een bocht omhoog' },
+      { char: 'ᨃ', stem: 'ngk', latin: 'ngka', group: 'Neusklank', hint: 'Geprenasaleerde klank: ng + ka' },
+      { char: 'ᨄ', stem: 'p', latin: 'pa', group: 'Lipklank', hint: 'Een open hoek die naar links wijst (<)' },
+      { char: 'ᨅ', stem: 'b', latin: 'ba', group: 'Lipklank', hint: 'Een zigzaggende lijn van beneden naar boven' },
+      { char: 'ᨆ', stem: 'm', latin: 'ma', group: 'Lipklank', hint: 'Een dakje met een extra krul eronder' },
+      { char: 'ᨇ', stem: 'mp', latin: 'mpa', group: 'Neusklank', hint: 'Geprenasaleerde klank: m + pa' },
+      { char: 'ᨈ', stem: 't', latin: 'ta', group: 'Tandklank', hint: 'Een scherpe punt naar boven, als een tent' },
+      { char: 'ᨉ', stem: 'd', latin: 'da', group: 'Tandklank', hint: 'Een boogje dat naar beneden openstaat' },
+      { char: 'ᨊ', stem: 'n', latin: 'na', group: 'Tandklank', hint: 'Een horizontale golfbeweging (N-vorm)' },
+      { char: 'ᨋ', stem: 'nr', latin: 'nra', group: 'Neusklank', hint: 'Geprenasaleerde klank: n + ra' },
+      { char: 'ᨌ', stem: 'c', latin: 'ca', group: 'Gehemelte', hint: 'Een kommetje of bootje (uitspraak: tsja)' },
+      { char: 'ᨍ', stem: 'j', latin: 'ja', group: 'Gehemelte', hint: 'Een haakje dat naar rechts buigt (uitspraak: dzja)' },
+      { char: 'ᨎ', stem: 'ny', latin: 'nya', group: 'Gehemelte', hint: 'Een elegante S-achtige golf (nj + a)' },
+      { char: 'ᨏ', stem: 'nc', latin: 'nca', group: 'Neusklank', hint: 'Geprenasaleerde klank: n + ca' },
+      { char: 'ᨐ', stem: 'y', latin: 'ya', group: 'Vloeiend', hint: 'Een vloeiende kom met een staartje (uitspraak: ja)' },
+      { char: 'ᨑ', stem: 'r', latin: 'ra', group: 'Vloeiend', hint: 'Twee gekoppelde boogjes (als een kleine m)' },
+      { char: 'ᨒ', stem: 'l', latin: 'la', group: 'Vloeiend', hint: 'Een sierlijke krul, lijkt op een golf in de zee' },
+      { char: 'ᨓ', stem: 'w', latin: 'wa', group: 'Vloeiend', hint: 'Een schuine lijn omhoog met een haakje' },
+      { char: 'ᨔ', stem: 's', latin: 'sa', group: 'Sisklank', hint: 'Een stevig hoekig teken met een platte bovenkant' },
+      { char: 'ᨕ', stem: '', latin: 'a', group: 'Klinkerdrager', hint: 'Een enkel scherp dakje (^) — basis voor losse klinkers' },
+      { char: 'ᨖ', stem: 'h', latin: 'ha', group: 'Keelklank', hint: 'Lijkt op een omgekeerde V met een extra pootje' }
+    ];
+
+    const LONTARA_WORDS_DB = [
+      { lontara: 'ᨆᨈ', tokens: ['ᨆ', 'ᨈ'], latin: 'mata', meaning: 'Oog' },
+      { lontara: 'ᨅᨚᨒ', tokens: ['ᨅᨚ', 'ᨒ'], latin: 'bola', meaning: 'Huis' },
+      { lontara: 'ᨒᨗᨆ', tokens: ['ᨒᨗ', 'ᨆ'], latin: 'lima', meaning: 'Hand / Vijf' },
+      { lontara: 'ᨕᨘᨒᨘ', tokens: ['ᨕᨘ', 'ᨒᨘ'], latin: 'ulu', meaning: 'Hoofd' },
+      { lontara: 'ᨓᨕᨗ', tokens: ['ᨓ', 'ᨕᨗ'], latin: 'wai', meaning: 'Water' },
+      { lontara: 'ᨕᨄᨗ', tokens: ['ᨕ', 'ᨄᨗ'], latin: 'api', meaning: 'Vuur' },
+      { lontara: 'ᨅᨈᨘ', tokens: ['ᨅ', 'ᨈᨘ'], latin: 'batu', meaning: 'Steen' },
+      { lontara: 'ᨈᨊ', tokens: ['ᨈ', 'ᨊ'], latin: 'tana', meaning: 'Aarde / Land' },
+      { lontara: 'ᨕᨗᨊ', tokens: ['ᨕᨗ', 'ᨊ'], latin: 'ina', meaning: 'Moeder' },
+      { lontara: 'ᨕᨆ', tokens: ['ᨕ', 'ᨆ'], latin: 'ama', meaning: 'Vader' },
+      { lontara: 'ᨈᨕᨘ', tokens: ['ᨈ', 'ᨕᨘ'], latin: 'tau', meaning: 'Mens / Persoon' },
+      { lontara: 'ᨕᨔᨘ', tokens: ['ᨕ', 'ᨔᨘ'], latin: 'asu', meaning: 'Hond' },
+      { lontara: 'ᨅᨒᨙ', tokens: ['ᨅ', 'ᨒᨙ'], latin: 'bale', meaning: 'Vis' },
+      { lontara: 'ᨆᨊᨘ', tokens: ['ᨆ', 'ᨊᨘ'], latin: 'manu’', meaning: 'Kip / Vogel' },
+      { lontara: 'ᨕᨍᨘ', tokens: ['ᨕ', 'ᨍᨘ'], latin: 'aju', meaning: 'Hout / Boom' },
+      { lontara: 'ᨊᨋᨙ', tokens: ['ᨊ', 'ᨋᨙ'], latin: 'nanre', meaning: 'Gekookte rijst / Eten' },
+      { lontara: 'ᨁᨘᨒ', tokens: ['ᨁᨘ', 'ᨒ'], latin: 'gula', meaning: 'Suiker' },
+      { lontara: 'ᨕᨗᨊᨘ', tokens: ['ᨕᨗ', 'ᨊᨘ'], latin: 'inung', meaning: 'Drinken' },
+      { lontara: 'ᨔᨛᨉᨗ', tokens: ['ᨔᨛ', 'ᨉᨗ'], latin: 'seddi', meaning: '1 (Één)' },
+      { lontara: 'ᨉᨘᨕ', tokens: ['ᨉᨘ', 'ᨕ'], latin: 'dua', meaning: '2 (Twee)' },
+      { lontara: 'ᨈᨛᨒᨘ', tokens: ['ᨈᨛ', 'ᨒᨘ'], latin: 'tellu', meaning: '3 (Drie)' },
+      { lontara: 'ᨕᨛᨄ', tokens: ['ᨕᨛ', 'ᨄ'], latin: 'eppa’', meaning: '4 (Vier)' },
+      { lontara: 'ᨄᨗᨈᨘ', tokens: ['ᨄᨗ', 'ᨈᨘ'], latin: 'pitu', meaning: '7 (Zeven)' },
+      { lontara: 'ᨕᨑᨘᨕ', tokens: ['ᨕ', 'ᨑᨘ', 'ᨕ'], latin: 'arua', meaning: '8 (Acht)' },
+      { lontara: 'ᨔᨛᨄᨘᨒᨚ', tokens: ['ᨔᨛ', 'ᨄᨘ', 'ᨒᨚ'], latin: 'seppulo', meaning: '10 (Tien)' },
+      { lontara: 'ᨈᨅᨙ', tokens: ['ᨈ', 'ᨅᨙ'], latin: 'tabe’', meaning: 'Pardon / Hallo' },
+      { lontara: 'ᨔᨒᨆ', tokens: ['ᨔ', 'ᨒ', 'ᨆ'], latin: 'salama’', meaning: 'Vrede / Gegroet' },
+      { lontara: 'ᨈᨑᨗᨆ', tokens: ['ᨈ', 'ᨑᨗ', 'ᨆ'], latin: 'tarima', meaning: 'Dank / Ontvangen' },
+      { lontara: 'ᨒᨚᨄᨚ', tokens: ['ᨒᨚ', 'ᨄᨚ'], latin: 'loppo', meaning: 'Groot' },
+      { lontara: 'ᨅᨗᨌᨘ', tokens: ['ᨅᨗ', 'ᨌᨘ'], latin: 'biccu’', meaning: 'Klein' },
+      { lontara: 'ᨆᨉᨙᨌᨛ', tokens: ['ᨆ', 'ᨉᨙ', 'ᨌᨛ'], latin: 'madeceng', meaning: 'Goed / Prima' },
+      { lontara: 'ᨕᨛᨔᨚ', tokens: ['ᨕᨛ', 'ᨔᨚ'], latin: 'esso', meaning: 'Dag / Zon' },
+      { lontara: 'ᨓᨛᨊᨗ', tokens: ['ᨓᨛ', 'ᨊᨗ'], latin: 'wenni', meaning: 'Nacht' },
+      { lontara: 'ᨑᨗᨕᨚᨒᨚ', tokens: ['ᨑᨗ', 'ᨕᨚ', 'ᨒᨚ'], latin: 'riolo', meaning: 'Vooraan / Vroeger' },
+      { lontara: 'ᨆᨁ ᨀᨑᨙᨅ', tokens: ['ᨆᨁ', 'ᨀᨑᨙᨅ'], latin: 'maga kareba', meaning: 'Hoe gaat het?' },
+      { lontara: 'ᨑᨗ ᨅᨚᨒ', tokens: ['ᨑᨗ', 'ᨅᨚ', 'ᨒ'], latin: 'ri bola', meaning: 'In huis' },
+      { lontara: 'ᨅᨚᨒ ᨒᨚᨄᨚ', tokens: ['ᨅᨚᨒ', 'ᨒᨚᨄᨚ'], latin: 'bola loppo', meaning: 'Groot huis' },
+      { lontara: 'ᨈᨕᨘ ᨕᨘᨁᨗ', tokens: ['ᨈᨕᨘ', 'ᨕᨘᨁᨗ'], latin: 'Tau Ugi', meaning: 'Buginees mens' }
+    ];
+
+    /**
+     * 2. INDONESISCHE CURRICULUM DATA (BASISWOORDEN & ZINNEN VOOR 100 LEVELS)
+     */
+    const INDONESIAN_VOCAB = [
+      // Groeten & Beleefdheid
+      { indo: 'Halo', nl: 'Hallo', cat: 'Groeten', hint: 'De makkelijkste en vriendelijkste begroeting in Indonesië!' },
+      { indo: 'Apa kabar?', nl: 'Hoe gaat het?', cat: 'Groeten', hint: 'Letterlijk: "Wat is het nieuws?" (kabar = nieuws).' },
+      { indo: 'Kabar baik', nl: 'Het gaat goed', cat: 'Groeten', hint: '"Baik" betekent goed.' },
+      { indo: 'Terima kasih', nl: 'Dankjewel', cat: 'Groeten', hint: 'Letterlijk: "Ontvang liefde/genegenheid".' },
+      { indo: 'Sama-sama', nl: 'Graag gedaan', cat: 'Groeten', hint: 'Het vaste antwoord op terima kasih.' },
+      { indo: 'Selamat pagi', nl: 'Goedemorgen', cat: 'Groeten', hint: 'Gebruik je van zonsopgang tot ongeveer 11:00 uur.' },
+      { indo: 'Selamat siang', nl: 'Goedemiddag', cat: 'Groeten', hint: 'Gebruik je midden op de dag (11:00 - 15:00 uur).' },
+      { indo: 'Selamat malam', nl: 'Goedenavond', cat: 'Groeten', hint: 'Malam betekent avond / nacht.' },
+      { indo: 'Permisi', nl: 'Pardon / Excuseer', cat: 'Groeten', hint: 'Zeg je als je ergens langsloopt of aandacht vraagt.' },
+      { indo: 'Maaf', nl: 'Sorry / Het spijt me', cat: 'Groeten', hint: 'Kort en krachtig om excuses aan te bieden.' },
+      // Basiswoordjes & Voornaamwoorden
+      { indo: 'Ya', nl: 'Ja', cat: 'Basis', hint: 'Klinkt precies als het Nederlandse "ja"!' },
+      { indo: 'Tidak', nl: 'Nee / Niet', cat: 'Basis', hint: 'Gebruik je om iets te ontkennen of "nee" te zeggen.' },
+      { indo: 'Saya', nl: 'Ik / Mijn', cat: 'Basis', hint: 'Beleefd en standaard voor "ik".' },
+      { indo: 'Kamu', nl: 'Jij / Jouw', cat: 'Basis', hint: 'Informeel voor "jij" onder vrienden of leeftijdsgenoten.' },
+      { indo: 'Dia', nl: 'Hij / Zij', cat: 'Basis', hint: 'In het Indonesisch is "dia" zowel hij als zij!' },
+      { indo: 'Kita', nl: 'Wij (inclusief jij)', cat: 'Basis', hint: 'Betekent "wij samen" inclusief de luisteraar.' },
+      { indo: 'Ini', nl: 'Dit / Deze', cat: 'Basis', hint: 'Wijst iets dichtbij aan: "ini buku" = dit boek.' },
+      { indo: 'Itu', nl: 'Dat / Die', cat: 'Basis', hint: 'Wijst iets verder weg aan.' },
+      // Getallen
+      { indo: 'Satu', nl: 'Één (1)', cat: 'Getallen', hint: '1 = satu.' },
+      { indo: 'Dua', nl: 'Twee (2)', cat: 'Getallen', hint: '2 = dua (hetzelfde als in het Buginees!).' },
+      { indo: 'Tiga', nl: 'Drie (3)', cat: 'Getallen', hint: '3 = tiga.' },
+      { indo: 'Empat', nl: 'Vier (4)', cat: 'Getallen', hint: '4 = empat.' },
+      { indo: 'Lima', nl: 'Vijf (5)', cat: 'Getallen', hint: '5 = lima (ook in het Buginees!).' },
+      { indo: 'Enam', nl: 'Zes (6)', cat: 'Getallen', hint: '6 = enam.' },
+      { indo: 'Tujuh', nl: 'Zeven (7)', cat: 'Getallen', hint: '7 = tujuh.' },
+      { indo: 'Delapan', nl: 'Acht (8)', cat: 'Getallen', hint: '8 = delapan.' },
+      { indo: 'Sembilan', nl: 'Negen (9)', cat: 'Getallen', hint: '9 = sembilan.' },
+      { indo: 'Sepuluh', nl: 'Tien (10)', cat: 'Getallen', hint: '10 = sepuluh.' },
+      // Eten & Drinken
+      { indo: 'Air', nl: 'Water', cat: 'Eten & Drinken', hint: 'Spreek uit als "a-ier". "Air putih" is gewoon drinkwater.' },
+      { indo: 'Nasi', nl: 'Gekookte rijst', cat: 'Eten & Drinken', hint: 'Bekend van "nasi goreng" (gebakken rijst)!' },
+      { indo: 'Makan', nl: 'Eten', cat: 'Eten & Drinken', hint: '"Saya mau makan" = Ik wil eten.' },
+      { indo: 'Minum', nl: 'Drinken', cat: 'Eten & Drinken', hint: '"Minum air" = water drinken.' },
+      { indo: 'Kopi', nl: 'Koffie', cat: 'Eten & Drinken', hint: 'Indonesië is beroemd om zijn kopi!' },
+      { indo: 'Teh', nl: 'Thee', cat: 'Eten & Drinken', hint: '"Es teh" = ijsthee.' },
+      { indo: 'Enak', nl: 'Lekker', cat: 'Eten & Drinken', hint: 'Zeg "enak sekali!" als het eten heerlijk is.' },
+      { indo: 'Pedas', nl: 'Pittig / Scherp', cat: 'Eten & Drinken', hint: 'Handig om te vragen bij sambal: "tidak pedas" (niet pittig).' },
+      // Familie & Mensen
+      { indo: 'Ibu', nl: 'Moeder / Mevrouw', cat: 'Familie', hint: 'Wordt ook gebruikt als beleefde aanspreekvorm voor vrouwen.' },
+      { indo: 'Bapak', nl: 'Vader / Meneer', cat: 'Familie', hint: 'Beleefde aanspreekvorm voor mannen.' },
+      { indo: 'Anak', nl: 'Kind', cat: 'Familie', hint: '"Anak kecil" = klein kind.' },
+      { indo: 'Teman', nl: 'Vriend / Vriendin', cat: 'Familie', hint: '"Teman baik" = goede vriend.' },
+      { indo: 'Orang', nl: 'Mens / Persoon', cat: 'Familie', hint: '"Orang Belanda" = Nederlander.' },
+      // Reizen, Plaatsen & Tijd
+      { indo: 'Rumah', nl: 'Huis', cat: 'Plaatsen', hint: '"Di rumah" = thuis.' },
+      { indo: 'Jalan', nl: 'Straat / Lopen', cat: 'Plaatsen', hint: '"Jalan-jalan" = lekker wandelen / op pad gaan.' },
+      { indo: 'Pasar', nl: 'Markt', cat: 'Plaatsen', hint: 'Het bekende woord "bazaar" komt van pasar!' },
+      { indo: 'Pantai', nl: 'Strand', cat: 'Plaatsen', hint: 'Indonesië heeft duizenden prachtige pantai.' },
+      { indo: 'Hari ini', nl: 'Vandaag', cat: 'Tijd', hint: '"Hari" = dag, "ini" = deze -> vandaag.' },
+      { indo: 'Besok', nl: 'Morgen', cat: 'Tijd', hint: '"Sampai besok" = tot morgen!' },
+      { indo: 'Sekarang', nl: 'Nu', cat: 'Tijd', hint: 'Betekent "op dit moment / nu".' },
+      // Bijvoeglijke naamwoorden & Werkwoorden
+      { indo: 'Besar', nl: 'Groot', cat: 'Eigenschappen', hint: '"Rumah besar" = groot huis.' },
+      { indo: 'Kecil', nl: 'Klein', cat: 'Eigenschappen', hint: 'Spreek de "c" uit als "tsj": ketsjiel.' },
+      { indo: 'Bagus', nl: 'Mooi / Goed', cat: 'Eigenschappen', hint: 'Veelgebruikt compliment: "Bagus!"' },
+      { indo: 'Mahal', nl: 'Duur', cat: 'Eigenschappen', hint: 'Handig op de markt als iets te duur is.' },
+      { indo: 'Murah', nl: 'Goedkoop', cat: 'Eigenschappen', hint: 'Het tegenovergestelde van mahal.' },
+      { indo: 'Mau', nl: 'Willen', cat: 'Werkwoorden', hint: '"Saya mau..." = Ik wil...' },
+      { indo: 'Pergi', nl: 'Gaan / Vertrekken', cat: 'Werkwoorden', hint: '"Pergi ke pasar" = naar de markt gaan.' },
+      { indo: 'Belajar', nl: 'Leren / Studeren', cat: 'Werkwoorden', hint: '"Belajar bahasa Indonesia" = Indonesisch leren!' }
+    ];
+
+    const INDONESIAN_SENTENCES = [
+      { tokens: ['Apa', 'kabar'], nl: 'Hoe gaat het?', literal: 'Apa kabar' },
+      { tokens: ['Terima', 'kasih'], nl: 'Dankjewel', literal: 'Terima kasih' },
+      { tokens: ['Selamat', 'pagi'], nl: 'Goedemorgen', literal: 'Selamat pagi' },
+      { tokens: ['Selamat', 'malam'], nl: 'Goedenavond', literal: 'Selamat malam' },
+      { tokens: ['Saya', 'mau', 'makan'], nl: 'Ik wil eten', literal: 'Saya mau makan' },
+      { tokens: ['Saya', 'minum', 'air'], nl: 'Ik drink water', literal: 'Saya minum air' },
+      { tokens: ['Nasi', 'ini', 'enak'], nl: 'Deze rijst is lekker', literal: 'Nasi ini enak' },
+      { tokens: ['Rumah', 'ini', 'besar'], nl: 'Dit huis is groot', literal: 'Rumah ini besar' },
+      { tokens: ['Saya', 'belajar', 'hari ini'], nl: 'Ik leer vandaag', literal: 'Saya belajar hari ini' },
+      { tokens: ['Kopi', 'tidak', 'mahal'], nl: 'Koffie is niet duur', literal: 'Kopi tidak mahal' },
+      { tokens: ['Dia', 'teman', 'saya'], nl: 'Hij/zij is mijn vriend', literal: 'Dia teman saya' },
+      { tokens: ['Kita', 'pergi', 'ke', 'pasar'], nl: 'Wij gaan naar de markt', literal: 'Kita pergi ke pasar' },
+      { tokens: ['Ibu', 'dan', 'bapak'], nl: 'Moeder en vader', literal: 'Ibu dan bapak' },
+      { tokens: ['Satu', 'kopi', 'tidak', 'pedas'], nl: 'Eén koffie niet pittig', literal: 'Satu kopi tidak pedas' }
+    ];
+
+    /**
+     * 3. CURRICULUM GENERATOR (100 LEVELS VOOR LONTARA & 100 LEVELS VOOR INDONESISCH)
+     */
+    const LONTARA_CHAPTERS = [
+      { id: 1, badge: 'Hoofdstuk 1 • Levels 1–10', title: 'De 23 Basisletters (Ina Sure’)', description: 'Leer alle 23 Lontara medeklinkers herkennen.', icon: 'ᨀᨁᨂ', bgClass: 'bg-brand-green', borderClass: 'border-brand-greenDark' },
+      { id: 2, badge: 'Hoofdstuk 2 • Levels 11–20', title: 'Klinkertekens (Anak Sure’)', description: 'Puntjes en haakjes voor -i, -u, -e, -o en -ə.', icon: 'ᨀᨗᨀᨚ', bgClass: 'bg-brand-blue', borderClass: 'border-brand-blueDark' },
+      { id: 3, badge: 'Hoofdstuk 3 • Levels 21–30', title: 'Eerste Buginese Woordjes', description: 'Sleep lettergrepen om huis-, natuur- en familiewoorden te bouwen.', icon: 'ᨅᨚᨒ', bgClass: 'bg-brand-purple', borderClass: 'border-brand-purpleDark' },
+      { id: 4, badge: 'Hoofdstuk 4 • Levels 31–40', title: 'Getallen & Tellen', description: 'Beheers alle Buginese telwoorden in Lontara.', icon: 'ᨔᨛᨉᨗ', bgClass: 'bg-amber-500', borderClass: 'border-amber-600' },
+      { id: 5, badge: 'Hoofdstuk 5 • Levels 41–50', title: 'Groeten & Beleefdheid', description: 'Tabe’, salama’, tarima kasi en alledaagse omgang.', icon: 'ᨈᨅᨙ', bgClass: 'bg-rose-500', borderClass: 'border-rose-600' },
+      { id: 6, badge: 'Hoofdstuk 6 • Levels 51–60', title: 'Natuur, Dieren & Elementen', description: 'Wai, api, batu, tana, bale en manu’ combineren.', icon: 'ᨓᨕᨗ', bgClass: 'bg-emerald-600', borderClass: 'border-emerald-700' },
+      { id: 7, badge: 'Hoofdstuk 7 • Levels 61–70', title: 'Eigenschappen & Tijd', description: 'Groot, klein, goed, dag en nacht in Lontara.', icon: 'ᨆᨉᨙᨌᨛ', bgClass: 'bg-cyan-600', borderClass: 'border-cyan-700' },
+      { id: 8, badge: 'Hoofdstuk 8 • Levels 71–80', title: 'Korte Buginese Zinnen', description: 'Zet volledige woordgroepen in de juiste volgorde.', icon: 'ᨆᨁ', bgClass: 'bg-indigo-600', borderClass: 'border-indigo-700' },
+      { id: 9, badge: 'Hoofdstuk 9 • Levels 81–90', title: 'Gevorderde Woordbouw', description: 'Snelheids- en herkenningstraining met alle tekens.', icon: 'ᨈᨕᨘ', bgClass: 'bg-fuchsia-600', borderClass: 'border-fuchsia-700' },
+      { id: 10, badge: 'Hoofdstuk 10 • Levels 91–100', title: 'Grootmeester van Lontara', description: 'De laatste 10 meesterproeven tot Level 100!', icon: '🏆', bgClass: 'bg-amber-600', borderClass: 'border-amber-700' }
+    ];
+
+    const INDONESIAN_CHAPTERS = [
+      { id: 1, badge: 'Hoofdstuk 1 • Levels 1–10', title: 'Eerste Groeten & Beleefdheid', description: 'Halo, apa kabar, terima kasih en selamat pagi.', icon: '👋', bgClass: 'bg-brand-blue', borderClass: 'border-brand-blueDark' },
+      { id: 2, badge: 'Hoofdstuk 2 • Levels 11–20', title: 'Basiswoordjes & Personen', description: 'Ja, nee, ik, jij, wij, dit en dat in het Indonesisch.', icon: '🗣️', bgClass: 'bg-brand-green', borderClass: 'border-brand-greenDark' },
+      { id: 3, badge: 'Hoofdstuk 3 • Levels 21–30', title: 'Getallen 1 t/m 10', description: 'Leer tellen van satu tot en met sepuluh.', icon: '🔢', bgClass: 'bg-brand-purple', borderClass: 'border-brand-purpleDark' },
+      { id: 4, badge: 'Hoofdstuk 4 • Levels 31–40', title: 'Eten & Drinken (Makanan)', description: 'Nasi, air, kopi, teh, enak en pedas.', icon: '🍜', bgClass: 'bg-amber-500', borderClass: 'border-amber-600' },
+      { id: 5, badge: 'Hoofdstuk 5 • Levels 41–50', title: 'Familie & Mensen', description: 'Ibu, bapak, anak, teman en orang.', icon: '👨‍👩‍👧', bgClass: 'bg-rose-500', borderClass: 'border-rose-600' },
+      { id: 6, badge: 'Hoofdstuk 6 • Levels 51–60', title: 'Reizen, Markt & Strand', description: 'Rumah, jalan, pasar en pantai.', icon: '🏝️', bgClass: 'bg-emerald-600', borderClass: 'border-emerald-700' },
+      { id: 7, badge: 'Hoofdstuk 7 • Levels 61–70', title: 'Tijd & Dagelijks Ritme', description: 'Hari ini, besok en sekarang.', icon: '⏰', bgClass: 'bg-cyan-600', borderClass: 'border-cyan-700' },
+      { id: 8, badge: 'Hoofdstuk 8 • Levels 71–80', title: 'Eigenschappen & Winkelen', description: 'Besar, kecil, bagus, mahal en murah.', icon: '🛍️', bgClass: 'bg-indigo-600', borderClass: 'border-indigo-700' },
+      { id: 9, badge: 'Hoofdstuk 9 • Levels 81–90', title: 'Zinnen Bouwen (Slepen)', description: 'Sleep Indonesische woorden tot complete zinnen.', icon: '🧩', bgClass: 'bg-fuchsia-600', borderClass: 'border-fuchsia-700' },
+      { id: 10, badge: 'Hoofdstuk 10 • Levels 91–100', title: 'Meester Bahasa Indonesia', description: 'De laatste 10 uitdagingen richting Level 100!', icon: '🏆', bgClass: 'bg-amber-600', borderClass: 'border-amber-700' }
+    ];
+
+    function pickDistractors(pool, correctVal, count) {
+      const filtered = pool.filter(x => x !== correctVal);
+      const res = [];
+      let step = 0;
+      while (res.length < count && filtered.length > 0) {
+        const candidate = filtered[(step * 7 + res.length * 3) % filtered.length];
+        if (!res.includes(candidate)) res.push(candidate);
+        step++;
+        if (step > 50) break;
+      }
+      return res;
+    }
+
+    function deterministicShuffle(arr, seed) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = (seed * 13 + i * 7) % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Genereert exact 100 unieke, opbouwende levels voor Lontara
+    function buildLontara100Lessons() {
+      const lessons = [];
+      const vowelForms = [
+        { suffix: '\u1A17', v: 'i', label: 'punt boven (-i)' },
+        { suffix: '\u1A18', v: 'u', label: 'punt onder (-u)' },
+        { suffix: '\u1A19', v: 'e', label: 'haakje links (-e)' },
+        { suffix: '\u1A1A', v: 'o', label: 'haakje rechts (-o)' },
+        { suffix: '\u1A1B', v: 'ə', label: 'dakje boven (-ə)' }
+      ];
+
+      for (let lvl = 1; lvl <= 100; lvl++) {
+        const unit = Math.ceil(lvl / 10);
+        const exercises = [];
+        let title = `Level ${lvl}`;
+        let subtitle = '';
+        let icon = 'ᨀ';
+
+        if (lvl <= 10) {
+          // Hoofdstuk 1: Alle 23 Ina Sure' systematisch leren
+          const startIdx = ((lvl - 1) * 2) % ALPHABET_DATA.length;
+          const a1 = ALPHABET_DATA[startIdx];
+          const a2 = ALPHABET_DATA[(startIdx + 1) % ALPHABET_DATA.length];
+          const a3 = ALPHABET_DATA[(startIdx + 2) % ALPHABET_DATA.length];
+          title = `Level ${lvl}: ${a1.latin}, ${a2.latin}, ${a3.latin}`;
+          subtitle = `${a1.group} & herkenning`;
+          icon = a1.char;
+
+          exercises.push(
+            { type: 'intro', char: a1.char, latin: a1.latin, meaning: `Basisletter "${a1.latin}" (${a1.group})`, hint: a1.hint },
+            { type: 'intro', char: a2.char, latin: a2.latin, meaning: `Basisletter "${a2.latin}" (${a2.group})`, hint: a2.hint },
+            {
+              type: 'mcq_char_to_latin',
+              prompt: 'Welke klank hoort bij dit Lontara-teken?',
+              target: a1.char,
+              correct: a1.latin,
+              options: deterministicShuffle([a1.latin, ...pickDistractors(ALPHABET_DATA.map(x => x.latin), a1.latin, 3)], lvl)
+            },
+            {
+              type: 'mcq_latin_to_char',
+              prompt: `Kies het juiste teken voor: "${a2.latin}"`,
+              target: a2.latin,
+              correct: a2.char,
+              options: deterministicShuffle([a2.char, ...pickDistractors(ALPHABET_DATA.map(x => x.char), a2.char, 3)], lvl + 1)
+            },
+            {
+              type: 'mcq_char_to_latin',
+              prompt: 'Herken je deze basisletter?',
+              target: a3.char,
+              correct: a3.latin,
+              options: deterministicShuffle([a3.latin, ...pickDistractors(ALPHABET_DATA.map(x => x.latin), a3.latin, 3)], lvl + 2)
+            }
+          );
+        } else if (lvl <= 20) {
+          // Hoofdstuk 2: Alle 5 Anak Sure' klinkertekens op verschillende medeklinkers
+          const vObj = vowelForms[(lvl - 11) % vowelForms.length];
+          const base1 = ALPHABET_DATA[(lvl * 2) % 21];
+          const base2 = ALPHABET_DATA[(lvl * 2 + 3) % 21];
+          const char1 = base1.char + vObj.suffix;
+          const lat1 = base1.stem + vObj.v;
+          const char2 = base2.char + vObj.suffix;
+          const lat2 = base2.stem + vObj.v;
+
+          title = `Level ${lvl}: Klinker -${vObj.v} (${lat1}, ${lat2})`;
+          subtitle = vObj.label;
+          icon = char1;
+
+          exercises.push(
+            { type: 'intro', char: char1, latin: lat1, meaning: `${base1.latin} + ${vObj.label} = ${lat1}`, hint: `De basisletter ${base1.char} (${base1.latin}) krijgt ${vObj.label}.` },
+            {
+              type: 'mcq_char_to_latin',
+              prompt: `Hoe lees je dit teken met ${vObj.label}?`,
+              target: char1,
+              correct: lat1,
+              options: deterministicShuffle([lat1, base1.latin, base1.stem + 'i', base1.stem + 'o'].filter((v, i, a) => a.indexOf(v) === i).concat(['ka', 'mu']).slice(0, 4), lvl)
+            },
+            {
+              type: 'mcq_latin_to_char',
+              prompt: `Selecteer het teken voor: "${lat2}"`,
+              target: lat2,
+              correct: char2,
+              options: deterministicShuffle([char2, base2.char, base2.char + '\u1A17', base2.char + '\u1A1A'].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4), lvl + 3)
+            },
+            {
+              type: 'drag_word',
+              prompt: `Bouw de lettergreep-combinatie "${lat1} ${lat2}":`,
+              meaning: `${lat1} - ${lat2}`,
+              latin: `${lat1} ${lat2}`,
+              answerTokens: [char1, char2],
+              bankTokens: deterministicShuffle([char1, char2, base1.char, base2.char], lvl)
+            }
+          );
+        } else {
+          // Hoofdstuk 3 t/m 10 (Levels 21 - 100): Woorden bouwen, slepen & zinnen
+          const w1 = LONTARA_WORDS_DB[(lvl * 3) % LONTARA_WORDS_DB.length];
+          const w2 = LONTARA_WORDS_DB[(lvl * 3 + 5) % LONTARA_WORDS_DB.length];
+          const w3 = LONTARA_WORDS_DB[(lvl * 3 + 11) % LONTARA_WORDS_DB.length];
+          const extraChar = ALPHABET_DATA[(lvl * 5) % ALPHABET_DATA.length].char;
+
+          title = `Level ${lvl}: ${w1.latin} & ${w2.latin}`;
+          subtitle = `${w1.meaning} • ${w2.meaning}`;
+          icon = lvl === 100 ? '🏆' : w1.tokens[0];
+
+          exercises.push(
+            {
+              type: 'intro',
+              char: w1.lontara,
+              latin: w1.latin,
+              meaning: `${w1.meaning} (${w1.latin})`,
+              hint: `Opgebouwd uit: ${w1.tokens.join(' + ')}`
+            },
+            {
+              type: 'drag_word',
+              prompt: `Sleep of tik de tekens voor "${w1.meaning.toLowerCase()}":`,
+              meaning: w1.meaning,
+              latin: w1.latin,
+              answerTokens: w1.tokens,
+              bankTokens: deterministicShuffle([...w1.tokens, extraChar, w2.tokens[0]], lvl)
+            },
+            {
+              type: 'mcq_char_to_latin',
+              prompt: `Welk woord staat hier: ${w2.lontara} ?`,
+              target: w2.lontara,
+              correct: `${w2.latin} (${w2.meaning})`,
+              options: deterministicShuffle([
+                `${w2.latin} (${w2.meaning})`,
+                ...pickDistractors(LONTARA_WORDS_DB.map(x => `${x.latin} (${x.meaning})`), `${w2.latin} (${w2.meaning})`, 3)
+              ], lvl + 2)
+            },
+            {
+              type: 'drag_word',
+              prompt: `Bouw het Buginese woord voor "${w3.meaning.toLowerCase()}":`,
+              meaning: w3.meaning,
+              latin: w3.latin,
+              answerTokens: w3.tokens,
+              bankTokens: deterministicShuffle([...w3.tokens, w1.tokens[0], extraChar], lvl + 4)
+            }
+          );
+        }
+
+        lessons.push({
+          id: lvl,
+          unit,
+          title,
+          subtitle,
+          icon,
+          xpReward: 20 + Math.floor(lvl / 10) * 5,
+          exercises
+        });
+      }
+      return lessons;
+    }
+
+    // Genereert exact 100 unieke levels voor Indonesisch
+    function buildIndonesian100Lessons() {
+      const lessons = [];
+      const icons = ['👋', '🇮🇩', '🗣️', '🍜', '☕', '🏝️', '🔢', '👨‍👩‍👧', '🛍️', '🏆'];
+
+      for (let lvl = 1; lvl <= 100; lvl++) {
+        const unit = Math.ceil(lvl / 10);
+        const v1 = INDONESIAN_VOCAB[(lvl * 2 - 2) % INDONESIAN_VOCAB.length];
+        const v2 = INDONESIAN_VOCAB[(lvl * 2 - 1) % INDONESIAN_VOCAB.length];
+        const v3 = INDONESIAN_VOCAB[(lvl * 3 + 4) % INDONESIAN_VOCAB.length];
+        const sent = INDONESIAN_SENTENCES[(lvl - 1) % INDONESIAN_SENTENCES.length];
+
+        const exercises = [
+          {
+            type: 'intro',
+            char: v1.indo,
+            latin: v1.nl,
+            meaning: `Indonesisch: "${v1.indo}" = ${v1.nl}`,
+            hint: v1.hint
+          },
+          {
+            type: 'mcq_char_to_latin',
+            prompt: 'Wat betekent dit Indonesische woord?',
+            target: v1.indo,
+            correct: v1.nl,
+            options: deterministicShuffle([v1.nl, ...pickDistractors(INDONESIAN_VOCAB.map(x => x.nl), v1.nl, 3)], lvl)
+          },
+          {
+            type: 'mcq_latin_to_char',
+            prompt: `Hoe zeg je "${v2.nl}" in het Indonesisch?`,
+            target: v2.nl,
+            correct: v2.indo,
+            options: deterministicShuffle([v2.indo, ...pickDistractors(INDONESIAN_VOCAB.map(x => x.indo), v2.indo, 3)], lvl + 1)
+          },
+          {
+            type: 'drag_word',
+            prompt: 'Sleep de Indonesische woorden in de juiste volgorde:',
+            meaning: sent.nl,
+            latin: sent.literal,
+            answerTokens: sent.tokens,
+            bankTokens: deterministicShuffle([...sent.tokens, v3.indo, 'dan'], lvl + 3)
+          }
+        ];
+
+        lessons.push({
+          id: lvl,
+          unit,
+          title: `Level ${lvl}: ${v1.indo} & ${v2.indo}`,
+          subtitle: `${v1.nl} • ${v2.nl}`,
+          icon: lvl === 100 ? '🏆' : icons[(lvl - 1) % icons.length],
+          xpReward: 20 + Math.floor(lvl / 10) * 5,
+          exercises
+        });
+      }
+      return lessons;
+    }
+
+    const COURSES = {
+      lontara: {
+        id: 'lontara',
+        name: 'Lontara Leren',
+        badgeText: 'ᨒ',
+        badgeBg: 'bg-brand-green',
+        chapters: LONTARA_CHAPTERS,
+        lessons: buildLontara100Lessons()
+      },
+      indonesian: {
+        id: 'indonesian',
+        name: 'Indonesisch Leren',
+        badgeText: '🇮🇩',
+        badgeBg: 'bg-brand-blue',
+        chapters: INDONESIAN_CHAPTERS,
+        lessons: buildIndonesian100Lessons()
+      }
+    };
+
+    /**
+     * 4. STATE MANAGEMENT & LOCALSTORAGE (PER TAAL OPGESLAGEN)
+     */
+    const STORAGE_KEY = 'nusantara_duolingo_progress_v2';
+
+    let appState = {
+      activeCourse: 'lontara',
+      streak: 1,
+      lastPlayedDate: new Date().toDateString(),
+      muted: false,
+      courses: {
+        lontara: { currentLessonId: 1, completedLessons: [], xp: 0 },
+        indonesian: { currentLessonId: 1, completedLessons: [], xp: 0 }
+      }
+    };
+
+    let pendingResetCourse = null;
+    let pendingSkipTargetId = null;
+
+    // Actieve les status
+    let session = {
+      courseId: 'lontara',
+      lesson: null,
+      exerciseIndex: 0,
+      hearts: 5,
+      correctCount: 0,
+      answeredCount: 0,
+      isChecked: false,
+      isCorrect: false,
+      selectedOption: null,
+      bankSlots: [],
+      answerSlots: []
+    };
+
+    function getCurrentCourseObj() {
+      return COURSES[appState.activeCourse] || COURSES.lontara;
+    }
+
+    function getCurrentCourseProgress() {
+      return appState.courses[appState.activeCourse];
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.courses) {
+            appState = {
+              ...appState,
+              ...parsed,
+              courses: {
+                lontara: { currentLessonId: 1, completedLessons: [], xp: 0, ...(parsed.courses.lontara || {}) },
+                indonesian: { currentLessonId: 1, completedLessons: [], xp: 0, ...(parsed.courses.indonesian || {}) }
+              }
+            };
+          }
+        } else {
+          // Migratie van eventuele v1 Lontara-voortgang
+          const oldRaw = localStorage.getItem('lontara_duolingo_progress_v1');
+          if (oldRaw) {
+            const oldParsed = JSON.parse(oldRaw);
+            if (oldParsed && typeof oldParsed.currentLessonId === 'number') {
+              appState.courses.lontara = {
+                currentLessonId: oldParsed.currentLessonId,
+                completedLessons: oldParsed.completedLessons || [],
+                xp: oldParsed.xp || 0
+              };
+              appState.streak = oldParsed.streak || 1;
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('Kon localStorage niet lezen:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        appState.lastPlayedDate = new Date().toDateString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateTopStats();
+      } catch (e) {
+        console.warn('Kon voortgang niet opslaan:', e);
+      }
+    }
+
+    /**
+     * 5. GELUIDSEFFECTEN (WEB AUDIO API)
+     */
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (appState.muted) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'tap') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.25);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'complete') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.1);
+            g.gain.setValueAtTime(0.13, now + idx * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+            o.start(now + idx * 0.1);
+            o.stop(now + idx * 0.1 + 0.35);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleMute() {
+      appState.muted = !appState.muted;
+      document.getElementById('mute-icon').textContent = appState.muted ? '🔇' : '🔊';
+      saveProgress();
+    }
+
+    /**
+     * 6. INITIALISATIE & BEGINSCHERM (TAALKEUZE + VERDERGAAN / OPNIEUW)
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      document.getElementById('mute-icon').textContent = appState.muted ? '🔇' : '🔊';
+
+      populateVowelTesterSelect();
+      renderAlphabetGrid();
+      updateVowelTester();
+      renderIndonesianChart();
+
+      openStartScreen(true);
+    });
+
+    function openStartScreen(isInitialLoad = false) {
+      if (!isInitialLoad) playSound('tap');
+      cancelCourseReset();
+
+      const lonProg = appState.courses.lontara;
+      const indProg = appState.courses.indonesian;
+
+      const hasLonProgress = lonProg.xp > 0 || lonProg.completedLessons.length > 0 || lonProg.currentLessonId > 1;
+      const hasIndProgress = indProg.xp > 0 || indProg.completedLessons.length > 0 || indProg.currentLessonId > 1;
+
+      document.getElementById('start-lontara-status').textContent = `Level ${lonProg.currentLessonId} • ${lonProg.xp} XP`;
+      document.getElementById('btn-continue-lontara').textContent = hasLonProgress
+        ? `Verdergaan (Level ${lonProg.currentLessonId})`
+        : 'Start Lontara (Level 1)';
+      document.getElementById('btn-reset-lontara').classList.toggle('hidden', !hasLonProgress);
+
+      document.getElementById('start-indo-status').textContent = `Level ${indProg.currentLessonId} • ${indProg.xp} XP`;
+      document.getElementById('btn-continue-indo').textContent = hasIndProgress
+        ? `Verdergaan (Level ${indProg.currentLessonId})`
+        : 'Start Indonesisch (Level 1)';
+      document.getElementById('btn-reset-indo').classList.toggle('hidden', !hasIndProgress);
+
+      document.getElementById('start-screen').classList.remove('hidden');
+    }
+
+    function selectCourse(courseId) {
+      playSound('tap');
+      appState.activeCourse = courseId;
+      saveProgress();
+      applyActiveCourseUI();
+      document.getElementById('start-screen').classList.add('hidden');
+    }
+
+    function requestCourseReset(courseId) {
+      playSound('tap');
+      pendingResetCourse = courseId;
+      const label = courseId === 'lontara' ? 'Lontara (Buginees)' : 'Indonesisch';
+      document.getElementById('start-confirm-text').textContent =
+        `Weet je zeker dat je opnieuw wilt beginnen met ${label}? Al je behaalde levels en XP voor deze taal worden gewist.`;
+      document.getElementById('start-confirm-reset').classList.remove('hidden');
+    }
+
+    function cancelCourseReset() {
+      pendingResetCourse = null;
+      document.getElementById('start-confirm-reset').classList.add('hidden');
+    }
+
+    function confirmCourseReset() {
+      if (!pendingResetCourse) return;
+      playSound('tap');
+      appState.courses[pendingResetCourse] = {
+        currentLessonId: 1,
+        completedLessons: [],
+        xp: 0
+      };
+      appState.activeCourse = pendingResetCourse;
+      saveProgress();
+      cancelCourseReset();
+      applyActiveCourseUI();
+      document.getElementById('start-screen').classList.add('hidden');
+    }
+
+    function applyActiveCourseUI() {
+      const course = getCurrentCourseObj();
+      const badgeEl = document.getElementById('header-course-badge');
+      badgeEl.textContent = course.badgeText;
+      badgeEl.className = `w-10 h-10 rounded-xl ${course.badgeBg} flex items-center justify-center text-white ${course.id === 'lontara' ? 'font-lontara text-2xl' : 'text-xl'} font-bold shadow-sm hover:brightness-105 transition`;
+
+      document.getElementById('header-course-title').textContent = course.name;
+      updateTopStats();
+      renderLearningPath();
+
+      // Toon juiste spiekbriefje-sectie
+      document.getElementById('lontara-chart-section').classList.toggle('hidden', course.id !== 'lontara');
+      document.getElementById('indonesian-chart-section').classList.toggle('hidden', course.id !== 'indonesian');
+    }
+
+    /**
+     * 7. LEERPAD (100 LEVELS), LESSEN OVERSLAAN & SPIEKBRIEFJES RENDEREN
+     */
+    function updateTopStats() {
+      const prog = getCurrentCourseProgress();
+      document.getElementById('stat-xp').textContent = prog.xp;
+      document.getElementById('stat-streak').textContent = appState.streak;
+      const summaryEl = document.getElementById('path-progress-summary');
+      if (summaryEl) {
+        summaryEl.textContent = `Huidig: Level ${prog.currentLessonId} / 100`;
+      }
+    }
+
+    function switchTab(tabName) {
+      playSound('tap');
+      const pathBtn = document.getElementById('tab-path');
+      const chartBtn = document.getElementById('tab-chart');
+      const pathContent = document.getElementById('content-path');
+      const chartContent = document.getElementById('content-chart');
+
+      if (tabName === 'path') {
+        pathBtn.className = 'py-2 px-3 rounded-xl font-extrabold text-sm transition bg-brand-blueLight text-brand-blueDark border-2 border-brand-blue/30';
+        chartBtn.className = 'py-2 px-3 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200/70';
+        pathContent.classList.remove('hidden');
+        chartContent.classList.add('hidden');
+      } else {
+        chartBtn.className = 'py-2 px-3 rounded-xl font-extrabold text-sm transition bg-brand-blueLight text-brand-blueDark border-2 border-brand-blue/30';
+        pathBtn.className = 'py-2 px-3 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-600 border-2 border-transparent hover:bg-slate-200/70';
+        chartContent.classList.remove('hidden');
+        pathContent.classList.add('hidden');
+      }
+    }
+
+    function scrollToChapter(chapterId) {
+      playSound('tap');
+      const el = document.getElementById(`chapter-section-${chapterId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderLearningPath() {
+      const container = document.getElementById('chapters-container');
+      const quickNav = document.getElementById('chapter-quick-nav');
+      if (!container) return;
+
+      const course = getCurrentCourseObj();
+      const prog = getCurrentCourseProgress();
+      container.innerHTML = '';
+
+      if (quickNav) {
+        quickNav.innerHTML = course.chapters.map(ch => `
+          <button onclick="scrollToChapter(${ch.id})" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-brand-blueLight text-slate-700 hover:text-brand-blueDark font-extrabold text-xs transition">
+            H${ch.id} (L${(ch.id - 1) * 10 + 1}–${ch.id * 10})
+          </button>
+        `).join('');
+      }
+
+      course.chapters.forEach(chapter => {
+        const chapterLessons = course.lessons.filter(l => l.unit === chapter.id);
+        const completedInChapter = chapterLessons.filter(l => prog.completedLessons.includes(l.id)).length;
+        const firstLessonId = chapterLessons[0].id;
+        const isChapterLocked = firstLessonId > prog.currentLessonId;
+
+        const sectionWrapper = document.createElement('div');
+        sectionWrapper.id = `chapter-section-${chapter.id}`;
+        sectionWrapper.className = 'space-y-6 scroll-mt-32';
+
+        // Hoofdstuk Banner (inclusief directe "Overslaan naar hoofdstuk" knop als vergrendeld)
+        const banner = document.createElement('section');
+        banner.className = `${chapter.bgClass} rounded-3xl p-5 text-white shadow-md border-b-4 ${chapter.borderClass}`;
+        banner.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg">${chapter.badge}</span>
+                <span class="text-xs font-bold bg-black/15 px-2.5 py-1 rounded-lg">${completedInChapter}/${chapterLessons.length} voltooid</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">${chapter.title}</h2>
+              <p class="text-white/90 text-sm mt-0.5">${chapter.description}</p>
+              ${isChapterLocked ? `
+                <button onclick="openSkipModal(${firstLessonId})" class="mt-3 inline-flex items-center gap-1.5 bg-white text-slate-800 hover:bg-slate-100 font-extrabold text-xs uppercase tracking-wider px-3.5 py-2 rounded-xl shadow-xs transition">
+                  ⏩ Overslaan naar Level ${firstLessonId}
+                </button>
+              ` : ''}
+            </div>
+            <div class="${course.id === 'lontara' ? 'font-lontara' : ''} text-3xl sm:text-4xl bg-white/15 p-3 rounded-2xl shrink-0">${chapter.icon}</div>
+          </div>
+        `;
+        sectionWrapper.appendChild(banner);
+
+        // Kronkelend level-pad voor dit hoofdstuk
+        const pathList = document.createElement('div');
+        pathList.className = 'flex flex-col items-center space-y-5';
+
+        chapterLessons.forEach((lesson, idx) => {
+          const isCompleted = prog.completedLessons.includes(lesson.id);
+          const isUnlocked = lesson.id <= prog.currentLessonId || isCompleted;
+          const isCurrent = lesson.id === prog.currentLessonId && !isCompleted;
+
+          const offsets = ['translate-x-0', '-translate-x-7 sm:-translate-x-10', 'translate-x-0', 'translate-x-7 sm:translate-x-10'];
+          const offsetClass = offsets[idx % offsets.length];
+
+          let btnStyle = '';
+          let badgeHtml = '';
+
+          if (isCompleted) {
+            btnStyle = 'bg-brand-gold border-brand-goldDark text-white';
+            badgeHtml = '<span class="absolute -top-2 -right-2 bg-white text-brand-goldDark text-xs font-black px-2 py-0.5 rounded-full border-2 border-brand-gold shadow-sm">✓</span>';
+          } else if (isCurrent) {
+            btnStyle = `${chapter.bgClass} ${chapter.borderClass} text-white ring-4 ring-slate-300/70`;
+            badgeHtml = '<span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-slate-800 text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border-2 border-slate-200 shadow-sm whitespace-nowrap">Start hier</span>';
+          } else if (isUnlocked) {
+            btnStyle = `${chapter.bgClass} ${chapter.borderClass} text-white`;
+          } else {
+            btnStyle = 'bg-slate-200 border-slate-300 text-slate-500 hover:bg-slate-300/70';
+            badgeHtml = '<span class="absolute -bottom-1 -right-1 bg-white text-brand-blueDark text-[11px] font-extrabold px-1.5 py-0.5 rounded-full border border-slate-300 shadow-2xs">⏩</span>';
+          }
+
+          const card = document.createElement('div');
+          card.className = `flex flex-col items-center ${offsetClass} transition-transform`;
+
+          // Als een les vergrendeld is, opent klikken erop direct de "Les overslaan"-modal!
+          const clickHandler = isUnlocked ? `startLesson(${lesson.id})` : `openSkipModal(${lesson.id})`;
+
+          card.innerHTML = `
+            <button
+              onclick="${clickHandler}"
+              class="duo-btn relative w-20 h-20 sm:w-24 sm:h-24 rounded-full border-b-[6px] flex items-center justify-center shadow-md ${btnStyle}"
+              title="${isUnlocked ? 'Start deze les' : 'Klik om lessen over te slaan naar Level ' + lesson.id}"
+            >
+              ${badgeHtml}
+              <span class="${course.id === 'lontara' ? 'font-lontara' : ''} text-3xl sm:text-4xl font-bold">${lesson.icon}</span>
+            </button>
+            <div class="mt-2 text-center bg-white/95 px-3.5 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs max-w-[240px]">
+              <div class="font-extrabold text-xs sm:text-sm text-slate-800">${lesson.title}</div>
+              <div class="text-[11px] font-medium text-slate-500">${lesson.subtitle}</div>
+              ${!isUnlocked ? `
+                <button onclick="openSkipModal(${lesson.id})" class="mt-1 text-[11px] font-extrabold text-brand-blueDark hover:underline">
+                  Overslaan naar Level ${lesson.id} →
+                </button>
+              ` : ''}
+            </div>
+          `;
+
+          pathList.appendChild(card);
+        });
+
+        sectionWrapper.appendChild(pathList);
+        container.appendChild(sectionWrapper);
+      });
+    }
+
+    // Lessen overslaan modal functies
+    function openSkipModal(targetLevelId) {
+      playSound('tap');
+      pendingSkipTargetId = targetLevelId;
+      document.getElementById('skip-modal-text').textContent =
+        `Wil je alle tussenliggende lessen overslaan en direct doorgaan naar Level ${targetLevelId}? Je kunt eerdere lessen daarna nog steeds op elk moment spelen.`;
+      document.getElementById('skip-modal').classList.remove('hidden');
+    }
+
+    function closeSkipModal() {
+      pendingSkipTargetId = null;
+      document.getElementById('skip-modal').classList.add('hidden');
+    }
+
+    function confirmSkipToLevel() {
+      if (!pendingSkipTargetId) return;
+      playSound('correct');
+      const prog = getCurrentCourseProgress();
+      if (pendingSkipTargetId > prog.currentLessonId) {
+        prog.currentLessonId = pendingSkipTargetId;
+      }
+      saveProgress();
+      const targetToStart = pendingSkipTargetId;
+      closeSkipModal();
+      renderLearningPath();
+      startLesson(targetToStart);
+    }
+
+    // Spiekbriefje voor Lontara: vul selectbox met ALLE 23 letters
+    function populateVowelTesterSelect() {
+      const selectEl = document.getElementById('vowel-tester-select');
+      if (!selectEl) return;
+      selectEl.innerHTML = ALPHABET_DATA.map(item =>
+        `<option value="${item.char}|${item.stem}">${item.char} (${item.latin})</option>`
+      ).join('');
+    }
+
+    function updateVowelTester() {
+      const selectEl = document.getElementById('vowel-tester-select');
+      const gridEl = document.getElementById('vowel-tester-grid');
+      if (!selectEl || !gridEl || !selectEl.value) return;
+
+      const [baseChar, stem] = selectEl.value.split('|');
+      const forms = [
+        { char: baseChar, label: `${stem}a`, desc: 'Basis (Ina Sure’)' },
+        { char: `${baseChar}\u1A17`, label: `${stem}i`, desc: 'Tetti’ riase’ (boven)' },
+        { char: `${baseChar}\u1A18`, label: `${stem}u`, desc: 'Tetti’ riawa (onder)' },
+        { char: `${baseChar}\u1A19`, label: `${stem}e`, desc: 'Kecce’ riolo (links)' },
+        { char: `${baseChar}\u1A1A`, label: `${stem}o`, desc: 'Kecce’ rimunri (rechts)' },
+        { char: `${baseChar}\u1A1B`, label: `${stem}ə`, desc: 'Anca’ (dakje boven)' }
+      ];
+
+      gridEl.innerHTML = forms.map(f => `
+        <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
+          <div class="font-lontara text-3xl sm:text-4xl text-brand-blueDark my-1">${f.char}</div>
+          <div class="font-extrabold text-xs sm:text-sm text-slate-800">${f.label}</div>
+          <div class="text-[10px] text-slate-400 leading-tight mt-0.5">${f.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAlphabetGrid() {
+      const grid = document.getElementById('alphabet-grid');
+      if (!grid) return;
+
+      grid.innerHTML = ALPHABET_DATA.map((item, index) => `
+        <div class="bg-slate-50 hover:bg-brand-blueLight/40 border-2 border-slate-200 rounded-2xl p-3 text-center transition relative">
+          <span class="absolute top-1.5 left-2 text-[10px] font-bold text-slate-400">#${index + 1}</span>
+          <div class="font-lontara text-4xl text-slate-800 my-1">${item.char}</div>
+          <div class="font-extrabold text-sm text-brand-blueDark">${item.latin}</div>
+          <div class="text-[10px] font-bold text-slate-400 uppercase">${item.group}</div>
+          <div class="text-[11px] text-slate-500 mt-1 leading-snug">${item.hint}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderIndonesianChart() {
+      const grid = document.getElementById('indonesian-vocab-grid');
+      if (!grid) return;
+
+      grid.innerHTML = INDONESIAN_VOCAB.map(item => `
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-blueDark bg-brand-blueLight px-2 py-0.5 rounded-md">${item.cat}</span>
+            <div class="font-extrabold text-base text-slate-800 mt-1">${item.indo}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${item.hint}</div>
+          </div>
+          <div class="font-extrabold text-sm text-brand-greenDark bg-brand-greenLight/60 px-2.5 py-1 rounded-xl shrink-0">
+            ${item.nl}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * 8. LES STARTEN & OEFENINGEN RENDEREN
+     */
+    function startLesson(lessonId) {
+      const course = getCurrentCourseObj();
+      const lesson = course.lessons.find(l => l.id === lessonId);
+      if (!lesson) return;
+
+      playSound('tap');
+      session = {
+        courseId: course.id,
+        lesson,
+        exerciseIndex: 0,
+        hearts: 5,
+        correctCount: 0,
+        answeredCount: 0,
+        isChecked: false,
+        isCorrect: false,
+        selectedOption: null,
+        bankSlots: [],
+        answerSlots: []
+      };
+
+      document.getElementById('exit-lesson-banner').classList.add('hidden');
+      document.getElementById('lesson-view').classList.remove('hidden');
+      document.getElementById('result-view').classList.add('hidden');
+
+      renderCurrentExercise();
+    }
+
+    function confirmExitLesson() {
+      playSound('tap');
+      document.getElementById('exit-lesson-banner').classList.remove('hidden');
+    }
+
+    function cancelExitLesson() {
+      playSound('tap');
+      document.getElementById('exit-lesson-banner').classList.add('hidden');
+    }
+
+    function exitLesson() {
+      playSound('tap');
+      document.getElementById('lesson-view').classList.add('hidden');
+    }
+
+    function renderCurrentExercise() {
+      const ex = session.lesson.exercises[session.exerciseIndex];
+      const total = session.lesson.exercises.length;
+      const pct = Math.max(8, Math.round((session.exerciseIndex / total) * 100));
+      const isLontara = session.courseId === 'lontara';
+
+      document.getElementById('lesson-progress-bar').style.width = `${pct}%`;
+      document.getElementById('lesson-hearts').textContent = session.hearts;
+
+      session.isChecked = false;
+      session.isCorrect = false;
+      session.selectedOption = null;
+
+      const bottomBar = document.getElementById('bottom-action-bar');
+      const feedbackMsg = document.getElementById('feedback-message');
+      const primaryBtn = document.getElementById('primary-action-btn');
+
+      bottomBar.className = 'border-t-2 border-slate-200 bg-white px-4 py-4 sm:py-5 transition-colors duration-200';
+      feedbackMsg.classList.add('hidden');
+      primaryBtn.className = 'duo-btn w-full sm:w-auto sm:min-w-[180px] sm:ml-auto py-3.5 px-6 rounded-2xl font-extrabold text-base uppercase tracking-wider border-b-4 transition disabled:opacity-40 disabled:cursor-not-allowed bg-brand-green text-white border-brand-greenDark';
+
+      const container = document.getElementById('exercise-container');
+
+      if (ex.type === 'intro') {
+        primaryBtn.disabled = false;
+        primaryBtn.textContent = 'Begrepen';
+
+        container.innerHTML = `
+          <div class="animate-pop space-y-5">
+            <div class="inline-flex items-center gap-2 bg-brand-purple/15 text-brand-purpleDark font-extrabold text-xs uppercase tracking-wider px-3 py-1.5 rounded-xl">
+              ✨ Nieuw in ${isLontara ? 'Lontara' : 'Indonesisch'}
+            </div>
+
+            <div class="bg-white border-2 border-slate-200 rounded-3xl p-6 sm:p-8 text-center shadow-sm">
+              <div class="${isLontara ? 'font-lontara text-7xl sm:text-8xl' : 'text-4xl sm:text-5xl font-black'} text-slate-800 my-4 select-all">${ex.char}</div>
+              <div class="inline-block bg-brand-blueLight text-brand-blueDark font-black text-2xl px-5 py-1.5 rounded-2xl mb-2">
+                ${ex.latin}
+              </div>
+              <p class="text-slate-700 font-bold text-base mt-2">${ex.meaning}</p>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+              <span class="text-2xl">💡</span>
+              <div>
+                <div class="font-extrabold text-xs uppercase tracking-wider text-amber-800">Uitleg & Geheugensteuntje</div>
+                <p class="text-sm text-amber-900/90 mt-0.5 leading-relaxed">${ex.hint}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (ex.type === 'mcq_char_to_latin' || ex.type === 'mcq_latin_to_char') {
+        primaryBtn.disabled = true;
+        primaryBtn.textContent = 'Controleer';
+
+        const isCharPrompt = ex.type === 'mcq_char_to_latin';
+        const targetClass = (isCharPrompt && isLontara)
+          ? 'font-lontara text-7xl sm:text-8xl text-slate-800'
+          : 'text-3xl sm:text-4xl font-black text-brand-blueDark';
+        const optionClass = (!isCharPrompt && isLontara)
+          ? 'font-lontara text-4xl sm:text-5xl text-slate-800'
+          : 'text-lg sm:text-xl font-extrabold text-slate-800';
+
+        container.innerHTML = `
+          <div class="animate-pop space-y-6">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">${ex.prompt}</h2>
+
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-6 text-center">
+              <div class="${targetClass}">
+                ${ex.target}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3" id="mcq-options-grid">
+              ${ex.options.map((opt, index) => `
+                <button
+                  type="button"
+                  onclick="selectMcqOption('${opt.replace(/'/g, "\\'")}', ${index})"
+                  data-opt-idx="${index}"
+                  class="mcq-opt-btn duo-btn p-4 sm:p-5 rounded-2xl border-2 border-b-4 border-slate-200 bg-white hover:bg-slate-50 text-center transition flex flex-col items-center justify-center min-h-[76px]"
+                >
+                  <span class="${optionClass}">
+                    ${opt}
+                  </span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (ex.type === 'drag_word') {
+        primaryBtn.disabled = true;
+        primaryBtn.textContent = 'Controleer';
+
+        session.bankSlots = ex.bankTokens.map((text, idx) => ({
+          id: `tok_${idx}`,
+          text,
+          used: false
+        }));
+        session.answerSlots = [];
+
+        container.innerHTML = `
+          <div class="animate-pop space-y-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-blueDark bg-brand-blueLight px-2.5 py-1 rounded-lg">
+                Slepen of tikken
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-2">${ex.prompt}</h2>
+            </div>
+
+            <!-- Doelwoord / Doelzin kaart -->
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold uppercase text-slate-400">Nederlands</div>
+                <div class="text-lg sm:text-xl font-black text-slate-800">${ex.meaning}</div>
+              </div>
+              ${isLontara ? `
+                <div class="text-right">
+                  <div class="text-xs font-bold uppercase text-slate-400">Uitspraak</div>
+                  <div class="text-lg sm:text-xl font-black text-brand-blueDark">${ex.latin}</div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Antwoordbalk (Drop Zone) -->
+            <div>
+              <div class="text-xs font-bold text-slate-400 uppercase mb-1.5">Jouw antwoord (van links naar rechts):</div>
+              <div
+                id="word-drop-zone"
+                class="min-h-[88px] p-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/80 flex flex-wrap items-center gap-2.5 transition-colors"
+              >
+                <span id="drop-placeholder" class="text-sm text-slate-400 font-medium mx-auto">
+                  Sleep tegels hierheen of tik erop...
+                </span>
+              </div>
+            </div>
+
+            <!-- Woordbank met losse tegels -->
+            <div class="pt-2">
+              <div class="text-xs font-bold text-slate-400 uppercase mb-2 text-center">Beschikbare tegels</div>
+              <div id="word-bank-zone" class="flex flex-wrap items-center justify-center gap-3 min-h-[84px]"></div>
+            </div>
+          </div>
+        `;
+
+        renderDragWordZones();
+      }
+    }
+
+    /**
+     * 9. MEERKEUZE & SLEPEN INTERACTIE
+     */
+    function selectMcqOption(optionValue, index) {
+      if (session.isChecked) return;
+      playSound('tap');
+      session.selectedOption = optionValue;
+
+      document.querySelectorAll('.mcq-opt-btn').forEach(btn => {
+        const idx = Number(btn.getAttribute('data-opt-idx'));
+        if (idx === index) {
+          btn.className = 'mcq-opt-btn duo-btn p-4 sm:p-5 rounded-2xl border-2 border-b-4 border-brand-blue bg-brand-blueLight text-center transition flex flex-col items-center justify-center min-h-[76px]';
+        } else {
+          btn.className = 'mcq-opt-btn duo-btn p-4 sm:p-5 rounded-2xl border-2 border-b-4 border-slate-200 bg-white hover:bg-slate-50 text-center transition flex flex-col items-center justify-center min-h-[76px]';
+        }
+      });
+
+      document.getElementById('primary-action-btn').disabled = false;
+    }
+
+    function renderDragWordZones() {
+      const dropZone = document.getElementById('word-drop-zone');
+      const bankZone = document.getElementById('word-bank-zone');
+      if (!dropZone || !bankZone) return;
+
+      const isLontara = session.courseId === 'lontara';
+      const tileTextClass = isLontara ? 'font-lontara text-4xl font-bold' : 'text-lg sm:text-xl font-extrabold';
+
+      if (session.answerSlots.length === 0) {
+        dropZone.innerHTML = `<span id="drop-placeholder" class="text-sm text-slate-400 font-medium mx-auto pointer-events-none">Sleep tegels hierheen of tik erop...</span>`;
+      } else {
+        dropZone.innerHTML = session.answerSlots.map(slot => `
+          <button
+            type="button"
+            onclick="removeTokenFromAnswer('${slot.id}')"
+            class="duo-btn px-4 py-3 rounded-2xl bg-white border-2 border-b-4 border-brand-blue text-slate-800 shadow-2xs flex items-center justify-center min-w-[64px] min-h-[60px]"
+            title="Tik om terug te zetten"
+          >
+            <span class="${tileTextClass} pointer-events-none">${slot.text}</span>
+          </button>
+        `).join('');
+      }
+
+      bankZone.innerHTML = session.bankSlots.map(slot => {
+        if (slot.used) {
+          return `
+            <div class="px-4 py-3 rounded-2xl bg-slate-200/70 border-2 border-slate-200 min-w-[64px] min-h-[60px] flex items-center justify-center">
+              <span class="${tileTextClass} opacity-0">${slot.text}</span>
+            </div>
+          `;
+        }
+        return `
+          <div
+            data-token-id="${slot.id}"
+            data-token-text="${slot.text}"
+            class="draggable-tile duo-btn cursor-grab active:cursor-grabbing px-4 py-3 rounded-2xl bg-white border-2 border-b-4 border-slate-300 hover:border-brand-blue text-slate-800 shadow-sm flex items-center justify-center min-w-[64px] min-h-[60px] touch-none"
+          >
+            <span class="${tileTextClass} pointer-events-none">${slot.text}</span>
+          </div>
+        `;
+      }).join('');
+
+      if (!session.isChecked) {
+        document.getElementById('primary-action-btn').disabled = session.answerSlots.length === 0;
+      }
+
+      bindTilePointerEvents();
+    }
+
+    function addTokenToAnswer(tokenId) {
+      if (session.isChecked) return;
+      const bankItem = session.bankSlots.find(s => s.id === tokenId);
+      if (!bankItem || bankItem.used) return;
+
+      playSound('tap');
+      bankItem.used = true;
+      session.answerSlots.push({ id: bankItem.id, text: bankItem.text });
+      renderDragWordZones();
+    }
+
+    function removeTokenFromAnswer(tokenId) {
+      if (session.isChecked) return;
+      const idx = session.answerSlots.findIndex(s => s.id === tokenId);
+      if (idx === -1) return;
+
+      playSound('tap');
+      session.answerSlots.splice(idx, 1);
+      const bankItem = session.bankSlots.find(s => s.id === tokenId);
+      if (bankItem) bankItem.used = false;
+      renderDragWordZones();
+    }
+
+    function bindTilePointerEvents() {
+      const tiles = document.querySelectorAll('.draggable-tile');
+      const dropZone = document.getElementById('word-drop-zone');
+      const isLontara = session.courseId === 'lontara';
+      const tileTextClass = isLontara ? 'font-lontara text-4xl font-bold' : 'text-lg sm:text-xl font-extrabold';
+
+      tiles.forEach(tile => {
+        tile.addEventListener('pointerdown', (e) => {
+          if (session.isChecked) return;
+          e.preventDefault();
+
+          const tokenId = tile.getAttribute('data-token-id');
+          const tokenText = tile.getAttribute('data-token-text');
+          const startX = e.clientX;
+          const startY = e.clientY;
+          let isDragging = false;
+          let ghostEl = null;
+
+          const onPointerMove = (moveEvt) => {
+            const dx = moveEvt.clientX - startX;
+            const dy = moveEvt.clientY - startY;
+
+            if (!isDragging && Math.hypot(dx, dy) > 8) {
+              isDragging = true;
+              tile.style.opacity = '0.35';
+
+              ghostEl = document.createElement('div');
+              ghostEl.className = 'drag-ghost px-4 py-3 rounded-2xl bg-white border-2 border-b-4 border-brand-blue text-slate-800 flex items-center justify-center min-w-[64px] min-h-[60px]';
+              ghostEl.innerHTML = `<span class="${tileTextClass}">${tokenText}</span>`;
+              document.body.appendChild(ghostEl);
+            }
+
+            if (isDragging && ghostEl) {
+              ghostEl.style.left = `${moveEvt.clientX}px`;
+              ghostEl.style.top = `${moveEvt.clientY}px`;
+
+              const rect = dropZone.getBoundingClientRect();
+              const isOver = (
+                moveEvt.clientX >= rect.left - 20 &&
+                moveEvt.clientX <= rect.right + 20 &&
+                moveEvt.clientY >= rect.top - 25 &&
+                moveEvt.clientY <= rect.bottom + 25
+              );
+              dropZone.classList.toggle('drop-zone-active', isOver);
+            }
+          };
+
+          const onPointerUp = (upEvt) => {
+            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener('pointerup', onPointerUp);
+            window.removeEventListener('pointercancel', onPointerUp);
+
+            dropZone.classList.remove('drop-zone-active');
+            tile.style.opacity = '1';
+
+            if (ghostEl) {
+              ghostEl.remove();
+              ghostEl = null;
+            }
+
+            if (!isDragging) {
+              addTokenToAnswer(tokenId);
+            } else {
+              const rect = dropZone.getBoundingClientRect();
+              const droppedInside = (
+                upEvt.clientX >= rect.left - 30 &&
+                upEvt.clientX <= rect.right + 30 &&
+                upEvt.clientY >= rect.top - 40 &&
+                upEvt.clientY <= rect.bottom + 40
+              );
+              if (droppedInside) {
+                addTokenToAnswer(tokenId);
+              }
+            }
+          };
+
+          window.addEventListener('pointermove', onPointerMove);
+          window.addEventListener('pointerup', onPointerUp);
+          window.addEventListener('pointercancel', onPointerUp);
+        });
+      });
+    }
+
+    /**
+     * 10. ANTWOORD CONTROLEREN & DOORGAAN
+     */
+    function handlePrimaryAction() {
+      const ex = session.lesson.exercises[session.exerciseIndex];
+
+      if (ex.type === 'intro') {
+        playSound('tap');
+        advanceToNextExercise();
+        return;
+      }
+
+      if (!session.isChecked) {
+        checkCurrentAnswer();
+      } else {
+        advanceToNextExercise();
+      }
+    }
+
+    function checkCurrentAnswer() {
+      const ex = session.lesson.exercises[session.exerciseIndex];
+      const isLontara = session.courseId === 'lontara';
+      let isCorrect = false;
+      let correctExplanation = '';
+
+      if (ex.type === 'mcq_char_to_latin' || ex.type === 'mcq_latin_to_char') {
+        isCorrect = session.selectedOption === ex.correct;
+        correctExplanation = `Juiste antwoord: ${ex.correct}`;
+      } else if (ex.type === 'drag_word') {
+        const userTokens = session.answerSlots.map(s => s.text);
+        isCorrect = (
+          userTokens.length === ex.answerTokens.length &&
+          userTokens.every((val, idx) => val === ex.answerTokens[idx])
+        );
+        correctExplanation = `Juiste volgorde: ${ex.answerTokens.join(' ')}${isLontara ? ` (${ex.latin})` : ''}`;
+      }
+
+      session.isChecked = true;
+      session.isCorrect = isCorrect;
+      session.answeredCount++;
+
+      const bottomBar = document.getElementById('bottom-action-bar');
+      const feedbackMsg = document.getElementById('feedback-message');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackDetail = document.getElementById('feedback-detail');
+      const primaryBtn = document.getElementById('primary-action-btn');
+
+      feedbackMsg.classList.remove('hidden');
+
+      if (isCorrect) {
+        session.correctCount++;
+        playSound('correct');
+
+        bottomBar.className = 'border-t-2 border-brand-green/40 bg-brand-greenLight px-4 py-4 sm:py-5 transition-colors duration-200';
+        feedbackIcon.className = 'w-10 h-10 rounded-full bg-brand-green text-white flex items-center justify-center text-xl font-black shrink-0';
+        feedbackIcon.textContent = '✓';
+        feedbackTitle.className = 'font-black text-lg text-brand-greenDark';
+        feedbackTitle.textContent = 'Uitstekend!';
+        feedbackDetail.className = 'text-sm font-bold text-brand-greenDark/90';
+        feedbackDetail.textContent = correctExplanation;
+
+        primaryBtn.className = 'duo-btn w-full sm:w-auto sm:min-w-[180px] sm:ml-auto py-3.5 px-6 rounded-2xl font-extrabold text-base uppercase tracking-wider border-b-4 bg-brand-green text-white border-brand-greenDark';
+        primaryBtn.textContent = 'Doorgaan';
+      } else {
+        session.hearts = Math.max(0, session.hearts - 1);
+        document.getElementById('lesson-hearts').textContent = session.hearts;
+        playSound('wrong');
+
+        const container = document.getElementById('exercise-container');
+        container.classList.add('animate-shake');
+        setTimeout(() => container.classList.remove('animate-shake'), 400);
+
+        bottomBar.className = 'border-t-2 border-brand-red/40 bg-brand-redLight px-4 py-4 sm:py-5 transition-colors duration-200';
+        feedbackIcon.className = 'w-10 h-10 rounded-full bg-brand-red text-white flex items-center justify-center text-xl font-black shrink-0';
+        feedbackIcon.textContent = '✕';
+        feedbackTitle.className = 'font-black text-lg text-brand-redDark';
+        feedbackTitle.textContent = 'Helaas, niet helemaal goed';
+        feedbackDetail.className = `text-sm font-bold text-brand-redDark/90 ${isLontara ? 'font-lontara' : ''}`;
+        feedbackDetail.textContent = correctExplanation;
+
+        primaryBtn.className = 'duo-btn w-full sm:w-auto sm:min-w-[180px] sm:ml-auto py-3.5 px-6 rounded-2xl font-extrabold text-base uppercase tracking-wider border-b-4 bg-brand-red text-white border-brand-redDark';
+        primaryBtn.textContent = session.hearts === 0 ? 'Bekijk resultaat' : 'Doorgaan';
+      }
+    }
+
+    function advanceToNextExercise() {
+      if (session.hearts <= 0) {
+        showLessonResult(false);
+        return;
+      }
+
+      session.exerciseIndex++;
+      if (session.exerciseIndex >= session.lesson.exercises.length) {
+        showLessonResult(true);
+      } else {
+        renderCurrentExercise();
+      }
+    }
+
+    /**
+     * 11. LES RESULTAAT & VOORTGANG OPSLAAN
+     */
+    function showLessonResult(success) {
+      document.getElementById('lesson-view').classList.add('hidden');
+      const resultView = document.getElementById('result-view');
+      resultView.classList.remove('hidden');
+
+      if (success) {
+        playSound('complete');
+        const earnedXp = session.lesson.xpReward;
+        const accuracy = session.answeredCount > 0
+          ? Math.round((session.correctCount / session.answeredCount) * 100)
+          : 100;
+
+        const courseObj = COURSES[session.courseId];
+        const prog = appState.courses[session.courseId];
+        prog.xp += earnedXp;
+        if (!prog.completedLessons.includes(session.lesson.id)) {
+          prog.completedLessons.push(session.lesson.id);
+        }
+        if (session.lesson.id >= prog.currentLessonId && session.lesson.id < courseObj.lessons.length) {
+          prog.currentLessonId = session.lesson.id + 1;
+        }
+        saveProgress();
+
+        document.getElementById('result-emoji').textContent = '🎉';
+        document.getElementById('result-title').textContent = 'Les voltooid!';
+        document.getElementById('result-subtitle').textContent = `Je hebt "${session.lesson.title}" succesvol afgerond.`;
+        document.getElementById('result-xp').textContent = `+${earnedXp} XP`;
+        document.getElementById('result-accuracy').textContent = `${accuracy}%`;
+      } else {
+        document.getElementById('result-emoji').textContent = '💔';
+        document.getElementById('result-title').textContent = 'Geen hartjes meer!';
+        document.getElementById('result-subtitle').textContent = 'Geen zorgen, oefening baart kunst. Probeer deze les gerust opnieuw!';
+        document.getElementById('result-xp').textContent = '+0 XP';
+        document.getElementById('result-accuracy').textContent = 'Opnieuw';
+      }
+    }
+
+    function finishLessonAndReturnHome() {
+      playSound('tap');
+      document.getElementById('result-view').classList.add('hidden');
+      renderLearningPath();
+    }
+  </script>
+</body>
+</html>
